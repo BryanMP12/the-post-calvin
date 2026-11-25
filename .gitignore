@@ -5,6 +5,9 @@ node_modules/
 dist/
 .astro/
 
+# EmDash-generated state (regenerated on dev start)
+.emdash/migrations.json
+
 # Cloudflare local state (local D1/R2, e2e database)
 .wrangler/
 

@@ -1,34 +1,15 @@
 {
-  // Until the Astro scaffold lands, the flags of astro/tsconfigs/strictest are spelled out here.
-  // The scaffold PR replaces them with "extends": "astro/tsconfigs/strictest" and keeps the two
-  // flags AGENTS.md adds on top (noPropertyAccessFromIndexSignature, erasableSyntaxOnly).
+  // Astro's strictest preset (strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes,
+  // noImplicitOverride, noFallthroughCasesInSwitch, verbatimModuleSyntax, …) plus the flags below.
+  // Never loosen this without an ADR. tools/migrate/tsconfig.json extends this file.
+  "extends": "astro/tsconfigs/strictest",
   "compilerOptions": {
-    "target": "ESNext",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "types": ["node"],
-    "noEmit": true,
-    "skipLibCheck": true,
-    "resolveJsonModule": true,
-    "allowImportingTsExtensions": true,
-    "isolatedModules": true,
-    "verbatimModuleSyntax": true,
-    "allowJs": true,
-    "checkJs": true,
-
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-    "noImplicitOverride": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "allowUnreachableCode": false,
-    "allowUnusedLabels": false,
     "noPropertyAccessFromIndexSignature": true,
-    "erasableSyntaxOnly": true
+    "erasableSyntaxOnly": true,
+    // Not in the preset; type-check plain .js files too.
+    "checkJs": true,
+    "types": ["node"]
   },
+  "include": ["src", "tests", "*.ts", ".astro/types.d.ts", "emdash-env.d.ts", "worker-configuration.d.ts"],
   "exclude": ["node_modules", "dist", "tools/migrate", "migration", "playwright-report", "test-results"]
 }

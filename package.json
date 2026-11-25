@@ -4,16 +4,30 @@
   "type": "module",
   "scripts": {
     "prepare": "scripts/git-hooks/install.sh",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
-    "typecheck": "tsc -p tsconfig.json && pnpm --filter migrate run typecheck",
+    "typecheck": "astro check && pnpm --filter migrate run typecheck",
     "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "typegen": "wrangler types && astro sync",
     "migrate": "pnpm --filter migrate run cli"
   },
+  "dependencies": {
+    "@astrojs/cloudflare": "14.4.9",
+    "@astrojs/react": "7.1.9",
+    "@emdash-cms/cloudflare": "1.6.0",
+    "astro": "7.4.13",
+    "emdash": "1.6.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
   "devDependencies": {
+    "@astrojs/check": "0.9.12",
     "@astrojs/compiler-rs": "0.5.3",
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.6",
@@ -21,7 +35,8 @@
     "oxlint": "1.95.0",
     "oxlint-tsgolint": "7.0.2008",
     "typescript": "6.0.3",
-    "vitest": "5.1.1"
+    "vitest": "5.1.1",
+    "wrangler": "4.167.0"
   },
   "engines": {
     "node": ">=26"
