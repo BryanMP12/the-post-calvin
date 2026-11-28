@@ -33,13 +33,14 @@ category/tag/date/feed URLs in use (from Search Console / logs), and what "Archi
 
 Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
 
-### M0 — Foundation 🟡
+### M0 — Foundation ✅
 
 - ✅ Repo setup: pnpm workspace (site + `tools/migrate`), Node 26, TS strict config, oxlint/oxfmt, Vitest,
   Playwright, `pnpm check`, CI, branch protection on `main`, pre-commit format hook.
-- 🟡 Agent setup (tool-agnostic, see AGENTS.md "Agent workflow"): `scripts/agent/`, `docs/workflows/`,
+- ✅ Agent setup (tool-agnostic, see AGENTS.md "Agent workflow"): `scripts/agent/`, `docs/workflows/`,
   `.mcp.json`, EmDash skills in `.agents/skills/`, then the first tool adapter (`.claude/`) implementing
-  the permission policy. Verify a fresh session of each agent you use picks up AGENTS.md.
+  the permission policy. Claude Code is the only agent in use (2026-11-28) and loads AGENTS.md directly
+  (no CLAUDE.md needed). Add an adapter when another agent is used.
 - ✅ Scaffold Astro + EmDash (start from EmDash's blog template structure, not its styles), Cloudflare adapter,
   D1/R2 bindings. The template ships its own AGENTS.md: merge anything useful into ours, never replace it.
   Decided 2026-11-24: emdash 1.6.0 (fixes redirects for paths with file extensions, D1 search, Workers
@@ -48,7 +49,7 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
   Object (single-editor mode with edit locks; add `EMDASH_ROOMS` + `coEditing: true` if editors ask).
   `trailingSlash: "ignore"`, because `"always"` 404s EmDash's admin/API URLs; slashed URLs stay canonical
   via `src/lib/url.ts`. Placeholder home page only; real pages in M2.
-- 🟡 `lint-banned-patterns` test; CI running `pnpm check` + e2e (Playwright `webServer`: build, reset
+- ✅ `lint-banned-patterns` test; CI running `pnpm check` + e2e (Playwright `webServer`: build, reset
   `.wrangler/e2e-state`, preview on 4322; global setup runs EmDash setup with sample content).
   The `design-tokens` test moved to M1 (decided 2026-11-28): there are no tokens to check until the design exists.
 - ✅ Staging Worker + domain (noindex), runbook. Editors get admin accounts on staging.
