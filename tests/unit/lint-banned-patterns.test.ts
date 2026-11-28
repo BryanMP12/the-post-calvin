@@ -5,7 +5,7 @@
 import { spawnSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { z } from "astro/zod";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
@@ -195,9 +195,17 @@ function runOxlint(files: readonly string[]): Findings {
   const parsed = oxlintOutput.parse(JSON.parse(result.stdout));
   const findings = new Map<string, string[]>();
   for (const d of parsed.diagnostics) {
-    addFinding(findings, path.resolve(fileURLToPath(d.filename)), d.code);
+    addFinding(findings, oxlintFilePath(d.filename), d.code);
   }
   return findings;
+}
+
+/**
+ * oxlint's JSON `filename` is a `file://` URL on some machines and a path relative to the cwd on others
+ * (seen in GitHub Actions with the same oxlint version), so accept both.
+ */
+function oxlintFilePath(filename: string): string {
+  return filename.startsWith("file:") ? fileURLToPath(filename) : path.resolve(root, filename);
 }
 
 function runTsc(): Findings {
@@ -246,5 +254,17 @@ describe("banned patterns are rejected", () => {
   it("allowed patterns pass both tools", () => {
     expect(lint.get(controlFile) ?? []).toEqual([]);
     expect(tsc.get(controlFile) ?? []).toEqual([]);
+  });
+});
+
+describe("oxlintFilePath", () => {
+  const file = path.join(root, "node_modules", ".cache", "x.ts");
+
+  it("accepts a file:// URL", () => {
+    expect(oxlintFilePath(pathToFileURL(file).href)).toBe(file);
+  });
+
+  it("accepts a path relative to the repo root", () => {
+    expect(oxlintFilePath("node_modules/.cache/x.ts")).toBe(file);
   });
 });
