@@ -71,7 +71,8 @@ scripts/git-hooks/  Pre-commit formatting (installed by pnpm install)
 - `pnpm check` — `astro check` + oxlint (type-aware) + `oxfmt --check` + unit tests. **Must pass before you say you're done.**
 - `pnpm lint` / `pnpm format` / `pnpm test` — the individual pieces (`pnpm format` writes)
 - `pnpm test:e2e` — Playwright against `pnpm build && pnpm preview` on port 4322 (JavaScript disabled by default).
-  Each run starts from an empty local database in `.wrangler/e2e-state` (never the dev data), and
+  Each run starts from an empty local database in `.wrangler/e2e-state` (never the dev data; playwright.config.ts
+  sets `E2E_STATE_DIR`, which astro.config.ts passes to the adapter's `persistState`), and
   `tests/e2e/global-setup.ts` runs EmDash's setup step with "include sample content" (repeating the call
   until the chunked seed reports `seedComplete`), so the seed's fixture posts, bylines and comments are
   what e2e tests read. The build's copy of `.dev.vars` (`dist/server/.dev.vars`) is deleted before preview,
