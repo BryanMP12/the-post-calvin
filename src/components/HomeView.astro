@@ -1,0 +1,31 @@
+---
+/**
+ * The home page and its older pages (/page/{n}/): the tagline as the headline, the search form and the
+ * latest essays, newest first. Data comes from the route; this only renders.
+ */
+import type { PostCard } from "../lib/content/posts";
+import type { PageLinks } from "../lib/pagination";
+import { strings } from "../strings";
+import Pagination from "./Pagination.astro";
+import PostList from "./PostList.astro";
+import SearchForm from "./SearchForm.astro";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props {
+  /** The site tagline, or the site title when no tagline is set. */
+  readonly headline: string;
+  readonly cards: readonly PostCard[];
+  readonly links: PageLinks;
+  readonly timeZone: string | undefined;
+}
+
+const { headline, cards, links, timeZone } = Astro.props;
+---
+
+<div class="mx-auto max-w-content px-5 pt-14 sm:px-6">
+  <h1 class="font-serif text-home font-normal text-ink">{headline}</h1>
+  <SearchForm id="home-search" class="mt-8" />
+  <SectionHeading class="mt-14">{strings.home.latestEssays}</SectionHeading>
+  <PostList cards={cards} timeZone={timeZone} />
+  <Pagination links={links} />
+</div>
