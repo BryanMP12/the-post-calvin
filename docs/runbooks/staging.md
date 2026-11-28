@@ -1,0 +1,73 @@
+# Staging (developer)
+
+The editors' unlisted preview at **https://thepostcalvin.bryanmp.dev**. It's a separate Worker
+(`the-post-calvin-staging`) with its own D1 database, R2 bucket and KV namespace (`env.staging` in
+`wrangler.jsonc`). Nothing here touches production, and agents never run these steps (AGENTS.md).
+
+Search engines are kept out by EmDash's **staging mode**: a site set up through the wizard starts in it, and
+`<EmDashHead>` then adds `noindex` to every page. Leave it on for this site.
+
+## One-time setup
+
+Run from the repo root. In a Claude Code session, prefix each command with `!` so the output lands in the chat.
+
+1. **Sign in to Cloudflare** (opens the browser; the credential stays on your machine):
+
+   ```sh
+   pnpm exec wrangler login
+   ```
+
+2. **Create the resources:**
+
+   ```sh
+   pnpm exec wrangler d1 create the-post-calvin-staging
+   pnpm exec wrangler r2 bucket create the-post-calvin-staging-media
+   pnpm exec wrangler kv namespace create the-post-calvin-staging-session
+   ```
+
+   Put the printed D1 `database_id` and KV `id` into `env.staging` in `wrangler.jsonc`, replacing the
+   `REPLACE_WITH_…` placeholders. They aren't secrets: commit them (on a branch, through a PR).
+
+3. **Deploy:**
+
+   ```sh
+   pnpm deploy:staging
+   ```
+
+   The first deploy also creates the `thepostcalvin.bryanmp.dev` DNS record and certificate (the hostname must
+   not already have a DNS record). The certificate can take a few minutes.
+
+4. **Run EmDash's setup** at https://thepostcalvin.bryanmp.dev/_emdash/admin: site title "the post calvin",
+   leave "include sample content" off, then create your admin account (a passkey). EmDash creates its tables on
+   the first request; there is no separate migration step.
+
+5. **Set the comment rules** (EmDash's defaults are wrong for us and the seed can't change them; ADR 0001):
+   in the admin, open the **Posts** collection's comment settings and set moderation to **all comments**
+   and auto-close to **never** (0 days).
+
+6. **Invite the editors** (D9): **Users → Invite**, role **Editor**. No email is set up, so EmDash shows an invite
+   link: send it to the editor yourself. They open it and register a passkey. Editors can write, publish,
+   moderate comments and edit menus, categories, tags and media; site settings, comment settings, users and
+   redirects stay with Admin.
+
+## Redeploying
+
+```sh
+pnpm deploy:staging
+```
+
+This builds with `CLOUDFLARE_ENV=staging` (so the build uses `env.staging`) and deploys. Content, media and
+accounts live in the staging database and bucket, so a redeploy never resets them.
+
+## Checks
+
+- https://thepostcalvin.bryanmp.dev/ loads and its HTML has `<meta name="robots" content="noindex…">`.
+- `https://the-post-calvin-staging.<account>.workers.dev` does not respond (workers.dev is off).
+- The admin opens and you can sign in.
+- A scheduled post goes live at its time (the every-minute cron).
+
+## Notes
+
+- Cloudflare Images: staging and production share the account's monthly transformation budget (5,000 on the
+  free plan). Measured before launch (docs/plan.md, M6).
+- Secrets (none yet; Turnstile comes in M4) are set with `pnpm exec wrangler secret put <NAME> --env staging`.
