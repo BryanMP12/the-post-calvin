@@ -190,14 +190,23 @@ Existing links from social media, Calvin pages and search engines must keep work
   Don't build a parallel comment system or add a third-party widget.
 - New comments are **held for moderation** by default; editors approve in the admin.
 - Comments stay open on every post, old or new (decided 2026-11-23). No auto-close.
-- Rendering and submitting go through `src/lib/content/comments.ts` and `<Comments>`. The comment form is a
-  plain `<form method="POST">` that works without JavaScript, protected by Turnstile (see "Forms").
-  Use EmDash's documented comment API/components; if they require client JS or don't fit, stop and raise it.
+- Rendering and submitting go through `src/lib/content/comments.ts` and our `<Comments>` component, which wraps
+  EmDash's `<Comments>` (list, server-rendered) and `<CommentForm>` (from `emdash/ui/comments`). Labels come from
+  `src/strings.ts` via their `labels` props.
+- **Exception to "pages work without JavaScript" (ADR 0001, decided 2026-11-28):** EmDash's `<CommentForm>` submits
+  with a script (JSON), and Turnstile needs JS anyway. The comment list works without JS; the form stays hidden
+  until JS runs, with a `<noscript>` note, so a no-JS submit can never put an email in a URL. Don't build a
+  no-JS comment form or call EmDash's internal comment modules. Turnstile for comments is EmDash's own check
+  (`TURNSTILE_SECRET_KEY`, site key via the `turnstileSiteKey` prop), not `src/lib/forms/turnstile.ts`.
+- EmDash's per-collection comment defaults are "hold first-time commenters" and auto-close after 90 days, and the
+  seed can't change them. Set the posts collection to moderate **all** comments and **never** close, in the admin,
+  on every instance (ADR 0001).
 - Comments are personal data (name, email, IP if EmDash stores it). Never render emails, never log comment
   bodies or emails, never echo raw input unescaped. Replies/threads follow EmDash's model.
-- Imported WordPress comments keep their original author name, date, threading and approval status (see
-  docs/migration.md). If EmDash can't accept historical comments, they become a read-only archive on each
-  post instead (decision D2 in docs/plan.md).
+- Imported WordPress comments keep their original author name, date, threading and approval status (D2,
+  decided 2026-11-28): they're loaded through EmDash's WordPress-plugin import (`phase: "comments"`), which reads
+  them from the EmDash Exporter plugin, installed on the old site for the migration window only. EmDash threads
+  are one level deep, so deeper replies are flattened onto their top-level comment. See docs/migration.md.
 
 ## Search
 
@@ -210,7 +219,7 @@ Existing links from social media, Calvin pages and search engines must keep work
 ## Forms
 
 - Every form is a plain HTML `<form method="POST">` bound to an Astro Action in `src/actions/`
-  (unless EmDash's own comment endpoint is the documented way; see "Comments").
+  (comments are the exception: they use EmDash's `<CommentForm>`; see "Comments").
 - Use `defineAction({ accept: "form", input: z.object(...) })`. Read results with
   `Astro.getActionResult()` and show field errors via `isInputError()`, all rendered on the server.
 - Validation messages come from `src/strings.ts`, not Zod's defaults. Forms use `novalidate` so all
@@ -228,8 +237,9 @@ Existing links from social media, Calvin pages and search engines must keep work
 - All sending goes through `src/lib/email` (`EmailSender` interface). Never call the binding directly elsewhere.
 - **Scope: editor notifications only** (e.g. "a comment is waiting for moderation"), sent to one editors'
   address (`EDITORS_NOTIFY_EMAIL`, sender `EDITORS_EMAIL_FROM`) through the `EDITORS_EMAIL` binding,
-  restricted with `allowed_destination_addresses`. Check first whether EmDash already notifies on new
-  comments; don't duplicate it. Local dev and e2e simulate sending.
+  restricted with `allowed_destination_addresses`. EmDash 1.6 doesn't notify anyone about pending
+  comments (it only emails a post's user-author on approval; ADR 0001), so the editors' notice is a site plugin on
+  `comment:afterCreate`. Local dev and e2e simulate sending.
 - EmDash's own sign-in emails use its `cloudflareEmail()` plugin on a separate `EMAIL` binding. Never send site mail through it.
 - **No email to readers or commenters** (no reply notifications, no newsletter). The newsletter stays on the
   external Mailchimp list, linked from a CMS-editable menu/setting. Changing that needs approval.

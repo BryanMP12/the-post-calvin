@@ -52,9 +52,11 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
   `.wrangler/e2e-state`, preview on 4322; global setup runs EmDash setup with sample content).
   The `design-tokens` test moved to M1 (decided 2026-11-28): there are no tokens to check until the design exists.
 - Staging Worker + domain (noindex), runbook. Editors get admin accounts on staging.
-- **Spike (timeboxed, writes an ADR):** EmDash 1.6 comments, bylines and search APIs — exactly which
+- ✅ **Spike (timeboxed, writes an ADR):** EmDash 1.6 comments, bylines and search APIs — exactly which
   functions/components exist, whether the comment form works without JS, how comment caching and
   notifications work, whether comments can be created with a historical date/status (needed for D2).
+  Result: docs/adr/0001-emdash-comments-bylines-search.md (accepted 2026-11-28): use EmDash's `<CommentForm>`
+  (needs JS, like Turnstile); D2 (a) via EmDash's WordPress-plugin comment import.
 
 ### M1 — Redesign ⬜ (can run in parallel with M0)
 
@@ -113,7 +115,8 @@ First task: expand this section into docs/migration.md (the full design + runboo
      (`[et_pb_*]`, `[caption]`, `[gallery]`) with explicit handling, never silently.
    - WP users → bylines (slug = WP author slug, display name, bio, avatar), one per post.
    - Categories/tags → terms (same slugs). Featured media → image field + alt.
-   - Comments → EmDash comments per D2. Internal links `thepostcalvin.com/{slug}/` → relative links.
+   - Comments → EmDash comments per D2: `load` calls EmDash's WordPress-plugin import with `phase: "comments"`
+     and our id map (needs the EmDash Exporter plugin on the old site; humans install it). Internal links `thepostcalvin.com/{slug}/` → relative links.
    - Redirect list: `/?p={id}`, attachment pages, date archives, `/wp-content/uploads/*` → new media URLs, renamed slugs.
 3. **load** — upsert via the EmDash API with a scoped token, keyed by WP id (id map), in dependency
    order: terms → bylines → media → posts/pages → comments → redirects. Resumable.
@@ -163,6 +166,9 @@ tag/branch or deleted) once the fallback period ends.
 ## Decisions
 
 - **D1 ✅ HTML → Portable Text:** `@portabletext/block-tools` + a server DOM (`linkedom`), in `tools/migrate` only.
+- **D2 ✅ Historical comments** keep original names, dates, status and threading (one level deep in EmDash):
+  imported through EmDash's WordPress-plugin import (`phase: "comments"`) with the EmDash Exporter plugin on the
+  old site during migration (decided 2026-11-28, ADR 0001).
 - **D3 ✅ Comments** stay open on every post.
 - **D4 ✅ Co-authorship:** none known in the archive; EmDash supports multiple bylines per post natively,
   so co-written posts work going forward. M5 still scans for posts naming two writers, just in case.
@@ -172,12 +178,9 @@ tag/branch or deleted) once the fallback period ends.
 
 ## Open decisions
 
-- **D2 Historical comments — direction agreed (2026-11-23):** keep original dates, names, threading and
-  status. (a) Create them through an EmDash API or plugin that accepts date + status, if the M0 spike finds
-  one; otherwise (c) store them as a read-only archived-comments field on each post and use EmDash comments
-  only for new ones.
 - **D8 Category/tag URLs — leaning toward cutting tag pages (2026-11-23).** Tags aren't shown on the
   current site, so they're likely low value. Decide after M5 extract (tag counts, posts per tag) and
   Search Console traffic for `/tag/*`. If cut: still import tags as data (cheap, reversible), don't build
   `/tag/` pages, and 301 `/tag/{slug}/` → `/search/?q={tag name}`. Category pages stay either way.
-- **D9 Staging domain and editor roles** — deferred until M0 staging setup.
+- **D9 Staging domain and editor roles.** Domain decided 2026-11-28: `thepostcalvin.bryanmp.dev` (the developer owns
+  `bryanmp.dev`). Editor roles still open, decided with the M0 staging task.
