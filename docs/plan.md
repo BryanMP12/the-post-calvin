@@ -49,7 +49,7 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
   Object (single-editor mode with edit locks; add `EMDASH_ROOMS` + `coEditing: true` if editors ask).
   `trailingSlash: "ignore"`, because `"always"` 404s EmDash's admin/API URLs; slashed URLs stay canonical
   via `src/lib/url.ts`. Placeholder home page only; real pages in M2.
-- 🟡 `lint-banned-patterns` test; CI running `pnpm check` + e2e (Playwright `webServer`: build, reset
+- ✅ `lint-banned-patterns` test; CI running `pnpm check` + e2e (Playwright `webServer`: build, reset
   `.wrangler/e2e-state`, preview on 4322; global setup runs EmDash setup with sample content).
   The `design-tokens` test moved to M1 (decided 2026-11-28): there are no tokens to check until the design exists.
 - ✅ Staging Worker + domain (noindex), runbook. Editors get admin accounts on staging.
