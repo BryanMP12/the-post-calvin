@@ -51,7 +51,9 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
 - 🟡 `lint-banned-patterns` test; CI running `pnpm check` + e2e (Playwright `webServer`: build, reset
   `.wrangler/e2e-state`, preview on 4322; global setup runs EmDash setup with sample content).
   The `design-tokens` test moved to M1 (decided 2026-11-28): there are no tokens to check until the design exists.
-- Staging Worker + domain (noindex), runbook. Editors get admin accounts on staging.
+- ✅ Staging Worker + domain (noindex), runbook. Editors get admin accounts on staging.
+  `env.staging` in wrangler.jsonc, `pnpm deploy:staging`, docs/runbooks/staging.md. Deployed and set up
+  2026-11-28 at https://thepostcalvin.bryanmp.dev; `noindex` verified.
 - ✅ **Spike (timeboxed, writes an ADR):** EmDash 1.6 comments, bylines and search APIs — exactly which
   functions/components exist, whether the comment form works without JS, how comment caching and
   notifications work, whether comments can be created with a historical date/status (needed for D2).
@@ -175,6 +177,8 @@ tag/branch or deleted) once the fallback period ends.
 - **D5 ✅ Feed:** full text.
 - **D6 ✅ Dark mode:** out of scope.
 - **D7 ✅ Analytics:** Cloudflare Web Analytics (cookie-free). Remove Site Kit/GA at cutover.
+- **D9 ✅ Staging:** `thepostcalvin.bryanmp.dev` (the developer owns `bryanmp.dev`, a zone in the same Cloudflare
+  account); editors get EmDash's **Editor** role, the developer is Admin (decided 2026-11-28).
 
 ## Open decisions
 
@@ -182,5 +186,3 @@ tag/branch or deleted) once the fallback period ends.
   current site, so they're likely low value. Decide after M5 extract (tag counts, posts per tag) and
   Search Console traffic for `/tag/*`. If cut: still import tags as data (cheap, reversible), don't build
   `/tag/` pages, and 301 `/tag/{slug}/` → `/search/?q={tag name}`. Category pages stay either way.
-- **D9 Staging domain and editor roles.** Domain decided 2026-11-28: `thepostcalvin.bryanmp.dev` (the developer owns
-  `bryanmp.dev`). Editor roles still open, decided with the M0 staging task.
