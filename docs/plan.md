@@ -51,9 +51,9 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
 - 🟡 `lint-banned-patterns` test; CI running `pnpm check` + e2e (Playwright `webServer`: build, reset
   `.wrangler/e2e-state`, preview on 4322; global setup runs EmDash setup with sample content).
   The `design-tokens` test moved to M1 (decided 2026-11-28): there are no tokens to check until the design exists.
-- 🟡 Staging Worker + domain (noindex), runbook. Editors get admin accounts on staging.
-  `env.staging` in wrangler.jsonc, `pnpm deploy:staging`, docs/runbooks/staging.md (2026-11-28). Waiting on the
-  developer: create the resources, fill in their ids, deploy, set up, invite editors.
+- ✅ Staging Worker + domain (noindex), runbook. Editors get admin accounts on staging.
+  `env.staging` in wrangler.jsonc, `pnpm deploy:staging`, docs/runbooks/staging.md. Deployed and set up
+  2026-11-28 at https://thepostcalvin.bryanmp.dev; `noindex` verified.
 - ✅ **Spike (timeboxed, writes an ADR):** EmDash 1.6 comments, bylines and search APIs — exactly which
   functions/components exist, whether the comment form works without JS, how comment caching and
   notifications work, whether comments can be created with a historical date/status (needed for D2).

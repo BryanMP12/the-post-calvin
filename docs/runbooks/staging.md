@@ -61,8 +61,11 @@ accounts live in the staging database and bucket, so a redeploy never resets the
 
 ## Checks
 
-- https://thepostcalvin.bryanmp.dev/ loads and its HTML has `<meta name="robots" content="noindex…">`.
-- `https://the-post-calvin-staging.<account>.workers.dev` does not respond (workers.dev is off).
+- https://thepostcalvin.bryanmp.dev/ loads and its HTML has `<meta name="robots" content="noindex, nofollow">`.
+  Right after setup some responses can still lack it for up to a minute: each Worker instance caches site
+  settings for 30 seconds and refreshes them on the next request.
+- The dashboard's **Workers → the-post-calvin-staging → Settings → Domains & Routes** lists only the custom
+  domain (workers.dev and preview URLs off).
 - The admin opens and you can sign in.
 - A scheduled post goes live at its time (the every-minute cron).
 
@@ -71,3 +74,6 @@ accounts live in the staging database and bucket, so a redeploy never resets the
 - Cloudflare Images: staging and production share the account's monthly transformation budget (5,000 on the
   free plan). Measured before launch (docs/plan.md, M6).
 - Secrets (none yet; Turnstile comes in M4) are set with `pnpm exec wrangler secret put <NAME> --env staging`.
+
+First deployed and set up 2026-11-28. The first deploy also created the R2 bucket (Wrangler provisions a bucket
+named in the config if it doesn't exist).
