@@ -1,0 +1,54 @@
+---
+/**
+ * The page shell. Title, description, canonical and Open Graph tags are rendered by EmDash's
+ * <EmDashHead> from the page context, which also lets EmDash plugins contribute head/body content.
+ */
+import { createPublicPageContext } from "emdash/page";
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import { getSiteIdentity } from "../lib/content/site";
+import { documentTitle } from "../lib/content/site-identity";
+import { absoluteUrl } from "../lib/url";
+
+interface Props {
+  /** Page title; omit on the home page. */
+  readonly title?: string;
+  /** Defaults to the site tagline. */
+  readonly description?: string | null;
+  /** The page's site path, from src/lib/url.ts. */
+  readonly path: string;
+}
+
+const { title, description, path } = Astro.props;
+const { identity, cacheHint } = await getSiteIdentity();
+if (Astro.cache.enabled) {
+  Astro.cache.set(cacheHint);
+}
+const fullTitle = documentTitle(title, identity.title);
+const page = createPublicPageContext({
+  // The URL form, not { Astro }: EmDash's Astro form types currentLocale in a way strict optional
+  // types reject, and this site has no locales.
+  url: Astro.url,
+  kind: "custom",
+  pageType: "website",
+  title: fullTitle,
+  pageTitle: title ?? identity.title,
+  description: description ?? identity.tagline,
+  canonical: absoluteUrl(path, Astro.url),
+  siteName: identity.title,
+});
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <EmDashHead page={page} />
+  </head>
+  <body>
+    <EmDashBodyStart page={page} />
+    <slot />
+    <EmDashBodyEnd page={page} />
+  </body>
+</html>

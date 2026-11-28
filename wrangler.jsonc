@@ -1,0 +1,42 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "the-post-calvin",
+  // EmDash's Worker entry point: Astro's fetch handler plus the scheduled handler for the cron below.
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-11-17",
+  "compatibility_flags": ["nodejs_compat"],
+  // Local only for now. Database ids and the staging/production environments come with the staging task.
+  "d1_databases": [
+    {
+      // Content and comments. The binding name must match d1({ binding }) in astro.config.ts.
+      "binding": "DB",
+      "database_name": "the-post-calvin",
+    },
+  ],
+  "r2_buckets": [
+    {
+      // Media (featured images, byline photos, book covers). Must match r2({ binding }).
+      "binding": "MEDIA",
+      "bucket_name": "the-post-calvin-media",
+    },
+  ],
+  "kv_namespaces": [
+    {
+      // Astro sessions, which EmDash's admin sign-in needs. @astrojs/cloudflare adds this binding anyway;
+      // it is declared here so reviews see it. Provisioned automatically on deploy.
+      "binding": "SESSION",
+    },
+  ],
+  // Cloudflare Images: EmDash resizes media for readers through it (@astrojs/cloudflare adds it anyway).
+  // Billed per unique image + width per calendar month; the free plan's 5,000/month limit makes new sizes
+  // fail once exceeded. Measure on staging before launch (docs/plan.md, M6).
+  "images": {
+    "binding": "IMAGES",
+  },
+  // Every minute: EmDash's scheduled publishing, backups and maintenance. Without it, scheduled posts
+  // never go live on Workers. (Co-editing's EMDASH_ROOMS Durable Object is deliberately not bound:
+  // editors get single-editor mode with edit locks.)
+  "triggers": {
+    "crons": ["* * * * *"],
+  },
+}

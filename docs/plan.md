@@ -37,16 +37,21 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
 
 - ✅ Repo setup: pnpm workspace (site + `tools/migrate`), Node 26, TS strict config, oxlint/oxfmt, Vitest,
   Playwright, `pnpm check`, CI, branch protection on `main`, pre-commit format hook.
-  Until the scaffold, `pnpm check` runs `tsc` instead of `astro check` and tsconfig spells out the
-  strictest flags; the scaffold PR switches both. CI runs `pnpm check` only; the e2e job comes with the scaffold.
+  CI runs `pnpm check` only; the e2e job comes with the CI + e2e task below.
 - 🟡 Agent setup (tool-agnostic, see AGENTS.md "Agent workflow"): `scripts/agent/`, `docs/workflows/`,
   `.mcp.json`, EmDash skills in `.agents/skills/`, then the first tool adapter (`.claude/`) implementing
   the permission policy. Verify a fresh session of each agent you use picks up AGENTS.md.
-- Scaffold Astro + EmDash (start from EmDash's blog template structure, not its styles), Cloudflare adapter,
+- 🟡 Scaffold Astro + EmDash (start from EmDash's blog template structure, not its styles), Cloudflare adapter,
   D1/R2 bindings. The template ships its own AGENTS.md: merge anything useful into ours, never replace it.
+  Decided 2026-11-24: emdash 1.6.0 (fixes redirects for paths with file extensions, D1 search, Workers
+  render failures). Bindings: D1 `DB`, R2 `MEDIA`, KV `SESSION` (admin sign-in), Images `IMAGES`, cron
+  every minute (scheduled publishing; without it scheduled posts never go live). No co-editing Durable
+  Object (single-editor mode with edit locks; add `EMDASH_ROOMS` + `coEditing: true` if editors ask).
+  `trailingSlash: "ignore"`, because `"always"` 404s EmDash's admin/API URLs; slashed URLs stay canonical
+  via `src/lib/url.ts`. Placeholder home page only; real pages in M2.
 - `lint-banned-patterns` and `design-tokens` tests; CI running `pnpm check` + e2e.
 - Staging Worker + domain (noindex), runbook. Editors get admin accounts on staging.
-- **Spike (timeboxed, writes an ADR):** EmDash 1.5 comments, bylines and search APIs — exactly which
+- **Spike (timeboxed, writes an ADR):** EmDash 1.6 comments, bylines and search APIs — exactly which
   functions/components exist, whether the comment form works without JS, how comment caching and
   notifications work, whether comments can be created with a historical date/status (needed for D2).
 
@@ -73,6 +78,8 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
   404 — with pagination at the WordPress URL shapes (see AGENTS.md "URLs").
 - `<Prose>` + custom blocks needed by migrated content (image with caption, pull quote, embed, divider).
 - SEO: meta, canonical, OG, Article JSON-LD, sitemap, robots, `/feed/` RSS.
+- Images: cap the widths per layout slot with Astro's `image.breakpoints` (each unique image + width is
+  one Cloudflare Images transformation per month; see M6).
 - e2e: every page type renders without JS; axe passes.
 
 ### M3 — Search ⬜
@@ -119,6 +126,9 @@ First task: expand this section into docs/migration.md (the full design + runboo
 - Fix mapping issues, re-run (idempotent). Measure total run time for the cutover window.
 - Editor guide, onboarding, moderation runbook; editors try writing and publishing a post on staging.
 - Performance (Lighthouse) and accessibility pass on real content.
+- Cloudflare Images budget: measure monthly transformations on staging with the full archive. The free plan
+  allows 5,000 unique transformations a month and new sizes fail past it (crawlers re-indexing the moved
+  site right after launch are the risk). Decide on the paid Images plan before launch.
 
 ### M7 — Launch ⬜
 
