@@ -37,11 +37,10 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
 
 - ✅ Repo setup: pnpm workspace (site + `tools/migrate`), Node 26, TS strict config, oxlint/oxfmt, Vitest,
   Playwright, `pnpm check`, CI, branch protection on `main`, pre-commit format hook.
-  CI runs `pnpm check` only; the e2e job comes with the CI + e2e task below.
 - 🟡 Agent setup (tool-agnostic, see AGENTS.md "Agent workflow"): `scripts/agent/`, `docs/workflows/`,
   `.mcp.json`, EmDash skills in `.agents/skills/`, then the first tool adapter (`.claude/`) implementing
   the permission policy. Verify a fresh session of each agent you use picks up AGENTS.md.
-- 🟡 Scaffold Astro + EmDash (start from EmDash's blog template structure, not its styles), Cloudflare adapter,
+- ✅ Scaffold Astro + EmDash (start from EmDash's blog template structure, not its styles), Cloudflare adapter,
   D1/R2 bindings. The template ships its own AGENTS.md: merge anything useful into ours, never replace it.
   Decided 2026-11-24: emdash 1.6.0 (fixes redirects for paths with file extensions, D1 search, Workers
   render failures). Bindings: D1 `DB`, R2 `MEDIA`, KV `SESSION` (admin sign-in), Images `IMAGES`, cron
@@ -49,7 +48,9 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
   Object (single-editor mode with edit locks; add `EMDASH_ROOMS` + `coEditing: true` if editors ask).
   `trailingSlash: "ignore"`, because `"always"` 404s EmDash's admin/API URLs; slashed URLs stay canonical
   via `src/lib/url.ts`. Placeholder home page only; real pages in M2.
-- `lint-banned-patterns` and `design-tokens` tests; CI running `pnpm check` + e2e.
+- 🟡 `lint-banned-patterns` test; CI running `pnpm check` + e2e (Playwright `webServer`: build, reset
+  `.wrangler/e2e-state`, preview on 4322; global setup runs EmDash setup with sample content).
+  The `design-tokens` test moved to M1 (decided 2026-11-28): there are no tokens to check until the design exists.
 - Staging Worker + domain (noindex), runbook. Editors get admin accounts on staging.
 - **Spike (timeboxed, writes an ADR):** EmDash 1.6 comments, bylines and search APIs — exactly which
   functions/components exist, whether the comment form works without JS, how comment caching and
@@ -65,6 +66,8 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
   every page type at mobile and desktop, including comments, search results and empty states.
 - Output in `docs/design/`: mockup, tokens (colors, type scale, spacing, radii), rationale.
   Reading quality is the priority: measure, line height, image treatment, pull quotes, dark mode (D6).
+- Tailwind v4 + `src/styles/global.css` `@theme` tokens, and `tests/unit/design-tokens.test.ts` (text colors
+  pass 4.5:1 contrast against their backgrounds). Moved here from M0.
 
 ### M2 — Content model + core pages ⬜
 

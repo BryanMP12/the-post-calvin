@@ -4,6 +4,9 @@ import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig } from "astro/config";
 import emdash from "emdash/astro";
 
+// Set by playwright.config.ts: e2e runs keep their local D1/R2/KV in their own folder, never the dev data.
+const e2eState = process.env["E2E_STATE_DIR"];
+
 export default defineConfig({
   // CMS pages render on demand so editors' changes appear without a redeploy (AGENTS.md "Astro rules").
   output: "server",
@@ -12,7 +15,7 @@ export default defineConfig({
   // forms are served, and every link, canonical, sitemap and feed URL uses the slash via src/lib/url.ts.
   // Set only here.
   trailingSlash: "ignore",
-  adapter: cloudflare(),
+  adapter: cloudflare(e2eState === undefined ? {} : { persistState: { path: e2eState } }),
   image: {
     layout: "constrained",
     responsiveStyles: true,
