@@ -121,6 +121,10 @@ export const strings = {
     home: "Go to the home page →",
     latestEssays: "Latest essays",
   },
+  feed: {
+    /** Title of a category or writer feed: "Grand Rapids — the post calvin" */
+    channelTitle: (name: string, siteTitle: string): string => `${name} — ${siteTitle}`,
+  },
   pagination: {
     label: "Pagination",
     newer: "← Newer essays",

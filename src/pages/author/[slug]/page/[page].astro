@@ -1,6 +1,7 @@
 ---
 // Older pages of a writer's essays: /author/{slug}/page/{n}/. /page/1/ redirects; past the end is a 404.
 import WriterView from "../../../../components/WriterView.astro";
+import { feedPath } from "../../../../lib/content/feed";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import { getSiteIdentity } from "../../../../lib/content/site";
 import { getWriterPage, writerArchiveBase } from "../../../../lib/content/writers";
@@ -21,6 +22,7 @@ if (Astro.cache.enabled) Astro.cache.set(result.cacheHint);
 ---
 
 <BaseLayout
+  feed={{ title: strings.feed.channelTitle(result.writer.name, identity.title), path: feedPath({ kind: "writer", slug }) }}
   path={archivePagePath(base, param.page)}
   title={`${result.writer.name}, ${strings.pagination.page(param.page).toLowerCase()}`}
   description={result.writer.bio}

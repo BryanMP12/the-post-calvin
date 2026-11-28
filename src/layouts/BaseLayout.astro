@@ -13,6 +13,7 @@ import { getNavigation } from "../lib/content/navigation";
 import { getSiteIdentity } from "../lib/content/site";
 import { documentTitle } from "../lib/content/site-identity";
 import { pageContextInput, type ArticleSeo } from "../lib/seo";
+import { sitePath } from "../lib/url";
 import { strings } from "../strings";
 import "../styles/global.css";
 
@@ -27,9 +28,11 @@ interface Props {
   readonly article?: ArticleSeo;
   /** Keep the page out of search engines (404, search results). */
   readonly noindex?: boolean;
+  /** This page's own feed (category and writer pages), advertised next to the site feed. */
+  readonly feed?: { readonly title: string; readonly path: string };
 }
 
-const { title, description, path, article, noindex } = Astro.props;
+const { title, description, path, article, noindex, feed } = Astro.props;
 const [{ identity, cacheHint }, primaryNav, footer] = await Promise.all([
   getSiteIdentity(),
   getNavigation("primary"),
@@ -63,6 +66,8 @@ const page = createPublicPageContext(
     <title>{fullTitle}</title>
     <Font cssVariable="--ff-newsreader" preload />
     <Font cssVariable="--ff-inter" preload />
+    <link rel="alternate" type="application/rss+xml" title={identity.title} href={sitePath("feed")} />
+    {feed !== undefined && <link rel="alternate" type="application/rss+xml" title={feed.title} href={feed.path} />}
     <EmDashHead page={page} />
   </head>
   <body class="flex min-h-screen flex-col">

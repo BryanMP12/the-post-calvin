@@ -1,6 +1,7 @@
 ---
 // Older pages of a category: /category/{slug}/page/{n}/. /page/1/ redirects; past the end is a 404.
 import CategoryView from "../../../../components/CategoryView.astro";
+import { feedPath } from "../../../../lib/content/feed";
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import { categoryArchiveBase, getCategoryPage } from "../../../../lib/content/categories";
 import { getSiteIdentity } from "../../../../lib/content/site";
@@ -21,6 +22,7 @@ if (Astro.cache.enabled) Astro.cache.set(result.cacheHint);
 ---
 
 <BaseLayout
+  feed={{ title: strings.feed.channelTitle(result.category.name, identity.title), path: feedPath({ kind: "category", slug }) }}
   path={archivePagePath(base, param.page)}
   title={`${result.category.name}, ${strings.pagination.page(param.page).toLowerCase()}`}
   description={result.category.description}
