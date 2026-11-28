@@ -52,9 +52,11 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
   `.wrangler/e2e-state`, preview on 4322; global setup runs EmDash setup with sample content).
   The `design-tokens` test moved to M1 (decided 2026-11-28): there are no tokens to check until the design exists.
 - Staging Worker + domain (noindex), runbook. Editors get admin accounts on staging.
-- **Spike (timeboxed, writes an ADR):** EmDash 1.6 comments, bylines and search APIs — exactly which
+- 🟡 **Spike (timeboxed, writes an ADR):** EmDash 1.6 comments, bylines and search APIs — exactly which
   functions/components exist, whether the comment form works without JS, how comment caching and
   notifications work, whether comments can be created with a historical date/status (needed for D2).
+  Findings in docs/adr/0001-emdash-comments-bylines-search.md (2026-11-28). Waiting on two decisions there:
+  the comment form needs JS, and D2 (a) needs the EmDash Exporter plugin on the old WordPress site.
 
 ### M1 — Redesign ⬜ (can run in parallel with M0)
 
@@ -176,8 +178,11 @@ tag/branch or deleted) once the fallback period ends.
   status. (a) Create them through an EmDash API or plugin that accepts date + status, if the M0 spike finds
   one; otherwise (c) store them as a read-only archived-comments field on each post and use EmDash comments
   only for new ones.
+  Spike result (ADR 0001): (a) is possible through EmDash's WordPress-plugin import (`phase: "comments"`),
+  which needs the EmDash Exporter plugin installed on the old site during migration.
 - **D8 Category/tag URLs — leaning toward cutting tag pages (2026-11-23).** Tags aren't shown on the
   current site, so they're likely low value. Decide after M5 extract (tag counts, posts per tag) and
   Search Console traffic for `/tag/*`. If cut: still import tags as data (cheap, reversible), don't build
   `/tag/` pages, and 301 `/tag/{slug}/` → `/search/?q={tag name}`. Category pages stay either way.
-- **D9 Staging domain and editor roles** — deferred until M0 staging setup.
+- **D9 Staging domain and editor roles.** Domain decided 2026-11-28: `thepostcalvin.bryanmp.dev` (the developer owns
+  `bryanmp.dev`). Editor roles still open, decided with the M0 staging task.
