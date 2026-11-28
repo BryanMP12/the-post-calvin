@@ -1,0 +1,33 @@
+---
+/**
+ * Site footer: maroon with the grain texture, gold focus ring. The design's subscribe form, book list and
+ * footer links are CMS content and arrive with the M2 content model; for now it carries the Calvin logo and
+ * the copyright line.
+ */
+// Imported as a URL so the logo stays a separate, cacheable file (a plain import gives an inline SVG component).
+import logoUrl from "../assets/calvin-university-logo-inverse.svg?url";
+import { strings } from "../strings";
+
+interface Props {
+  readonly siteTitle: string;
+}
+
+const { siteTitle } = Astro.props;
+---
+
+<footer class="surface-footer bg-grain mt-24">
+  <div class="mx-auto max-w-page px-5 pt-14 pb-10 sm:px-6">
+    <a href="https://calvin.edu/" class="inline-block">
+      <img
+        src={logoUrl}
+        alt={strings.layout.calvinLogoAlt}
+        width="181"
+        height="50"
+        class="block"
+      />
+    </a>
+  </div>
+  <div class="mx-auto max-w-page border-t border-white/25 px-5 pt-4.5 pb-7 text-kicker opacity-85 sm:px-6">
+    © {siteTitle}
+  </div>
+</footer>

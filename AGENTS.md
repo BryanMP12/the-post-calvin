@@ -297,8 +297,11 @@ Existing links from social media, Calvin pages and search engines must keep work
 
 ## Styling (Tailwind v4)
 
-- This is a redesign: the approved design lives in `docs/design/` (reference mockup + tokens). Copy its
-  values, never its markup or scripts. Nothing is carried over from the Divi theme.
+- This is a redesign. The design's mockups (`docs/design/`: tokens, HTML screens, screenshots) are local
+  reference files, **gitignored**, so they may not exist on your machine; the committed source of the design
+  is the `@theme` tokens in `src/styles/global.css` and the components built from them. If you need a mockup
+  that isn't there, ask the developer. Copy the design's values, never its markup or scripts. Nothing is
+  carried over from the Divi theme.
 - Design tokens (colors, fonts, type scale, spacing, radii, shadows) live in the `@theme` block in
   `src/styles/global.css`. Tailwind's default palette, fonts, sizes, radii and shadows are cleared, so only
   our tokens exist. **No arbitrary values** (`bg-[#3a7bd5]`) without a comment explaining why.
@@ -309,6 +312,7 @@ Existing links from social media, Calvin pages and search engines must keep work
 - Focus rings come from the base `:focus-visible` style (`--focus-ring`). Set it per surface for contrast.
 - When a class combination repeats, make an `.astro` component. Avoid copy-pasted class strings and `@apply`.
 - Fonts via Astro's Fonts API (`fonts` in astro.config.ts, `<Font>` in BaseLayout). Don't hardcode font families in components.
+  Newsreader (serif, reading) and Inter (sans, UI), self-hosted at build; use `font-serif` / `font-sans`.
 - Accessibility: WCAG 2.2 AA. Semantic HTML first, labelled inputs, visible focus, contrast ≥ 4.5:1.
   `tests/e2e/accessibility.spec.ts` runs axe on every page type (with JavaScript on, since axe is a script);
   add new page types to its list.
@@ -380,7 +384,7 @@ adapter folders that point back here and to the shared pieces below.
 - docs/adr/ — architecture decisions (read before proposing changes)
 - docs/content-model.md — collections, fields, taxonomies, bylines, editor roles
 - docs/migration.md — the WordPress migration: sources, mapping, runbook, verification, known gaps
-- docs/design/ — approved redesign (mockup, tokens, rationale)
+- docs/design/ — the redesign's mockups and tokens (local only, gitignored; tokens live in src/styles/global.css)
 - docs/workflows/ — step-by-step agent workflows (new page, content type, release, review, tests)
 - docs/runbooks/ — launch/cutover, staging, onboarding an editor, comment moderation, and `editor-guide.md`
   (the plain-language guide for editors: update it when the admin, a collection or a fixed slug changes)
