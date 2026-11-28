@@ -1,37 +1,44 @@
 ---
-// /{slug}/: essays (WordPress "post name" permalinks). Pages and journals share this namespace and are
-// resolved here too once they're built (docs/content-model.md, "URL rules").
+// /{slug}/: essays and pages (WordPress "post name" permalinks share one namespace; see
+// src/lib/content/routing.ts). Journals join them with the Resources work.
 import EssayView from "../components/EssayView.astro";
+import PageView from "../components/PageView.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getAdjacentEssays, getEssay } from "../lib/content/essay";
+import { essayArticleSeo, getAdjacentEssays } from "../lib/content/essay";
+import { resolveSlug } from "../lib/content/routing";
 import { getSiteIdentity } from "../lib/content/site";
 
-const slug = Astro.params["slug"] ?? "";
-const result = await getEssay(slug);
-if (result.kind === "error") throw result.error;
-if (result.kind === "not-found") return new Response(null, { status: 404 });
+const target = await resolveSlug(Astro.params["slug"] ?? "");
+if (target.kind === "error") throw target.error;
+if (target.kind === "not-found") return new Response(null, { status: 404 });
 
-const { essay } = result;
-const [{ identity }, adjacent] = await Promise.all([getSiteIdentity(), getAdjacentEssays(essay.publishedAt)]);
+const [{ identity }, adjacent] = await Promise.all([
+  getSiteIdentity(),
+  target.kind === "essay" ? getAdjacentEssays(target.essay.publishedAt) : null,
+]);
 if (Astro.cache.enabled) {
-  Astro.cache.set(result.cacheHint);
-  for (const hint of adjacent.cacheHints) Astro.cache.set(hint);
+  Astro.cache.set(target.cacheHint);
+  for (const hint of adjacent?.cacheHints ?? []) Astro.cache.set(hint);
 }
 ---
 
-<BaseLayout
-  path={essay.path}
-  title={essay.title}
-  description={essay.description}
-  article={{
-    collection: "posts",
-    id: essay.id,
-    slug: essay.slug,
-    image: essay.image?.src ?? null,
-    publishedAt: essay.publishedAt,
-    updatedAt: essay.updatedAt,
-    authors: essay.writers.map((writer) => writer.name),
-  }}
->
-  <EssayView essay={essay} adjacent={adjacent} timeZone={identity.timeZone} />
-</BaseLayout>
+{
+  target.kind === "essay" ? (
+    <BaseLayout
+      path={target.essay.path}
+      title={target.essay.title}
+      description={target.essay.description}
+      article={essayArticleSeo(target.essay)}
+    >
+      <EssayView
+        essay={target.essay}
+        adjacent={adjacent ?? { newer: null, older: null, cacheHints: [] }}
+        timeZone={identity.timeZone}
+      />
+    </BaseLayout>
+  ) : (
+    <BaseLayout path={target.page.path} title={target.page.title} description={target.page.intro}>
+      <PageView page={target.page} />
+    </BaseLayout>
+  )
+}

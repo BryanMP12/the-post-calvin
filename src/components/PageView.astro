@@ -1,0 +1,19 @@
+---
+/** A standalone page (About, Donate, …): header and body in the reading column. */
+import type { SitePage } from "../lib/content/pages";
+import PageHeader from "./PageHeader.astro";
+import Prose from "./Prose.astro";
+
+interface Props {
+  readonly page: SitePage;
+}
+
+const { page } = Astro.props;
+---
+
+<div class="mx-auto max-w-content px-5 pt-14 sm:px-6">
+  <article>
+    <PageHeader title={page.title} intro={page.intro} />
+    {page.content.length > 0 && <Prose value={page.content} class="mt-10" />}
+  </article>
+</div>

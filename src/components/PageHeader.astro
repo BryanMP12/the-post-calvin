@@ -1,0 +1,14 @@
+---
+/** A page's title and its intro paragraph (the design's page header, used by pages, Books and Resources). */
+interface Props {
+  readonly title: string;
+  readonly intro: string | null;
+}
+
+const { title, intro } = Astro.props;
+---
+
+<header>
+  <h1 class="font-serif text-title-compact font-semibold tracking-display text-ink sm:text-title">{title}</h1>
+  {intro !== null && <p class="mt-3.5 max-w-170 font-serif text-lead text-ink-soft">{intro}</p>}
+</header>

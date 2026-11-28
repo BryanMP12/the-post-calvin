@@ -92,6 +92,7 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
   BlogPosting JSON-LD). Comments on the essay page come with M4.
   ✅ Writer `/author/{slug}/` + `/page/{n}/` (photo, class year, bio, website, every essay they're credited on).
   ✅ Category `/category/{slug}/` + `/page/{n}/` (description, essay count, "Page 1 of N").
+  ✅ Pages at `/{slug}/` (title, intro, body), sharing the namespace with essays (`src/lib/content/routing.ts`).
 - `<Prose>` + custom blocks needed by migrated content (image with caption, pull quote, embed, divider).
 - SEO: meta, canonical, OG, Article JSON-LD, sitemap, robots, `/feed/` RSS.
 - Images: cap the widths per layout slot with Astro's `image.breakpoints` (each unique image + width is

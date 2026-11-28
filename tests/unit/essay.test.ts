@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bylinePhoto, toEssay, toWriterBios } from "../../src/lib/content/essay";
+import { bylinePhoto, essayArticleSeo, toEssay, toWriterBios } from "../../src/lib/content/essay";
 import { byline, credit } from "./fixtures/emdash";
 
 describe("bylinePhoto", () => {
@@ -55,5 +55,29 @@ describe("toEssay", () => {
       updatedAt,
     });
     expect(essay.writers.map((w) => w.name)).toEqual(["Ada"]);
+  });
+});
+
+describe("essayArticleSeo", () => {
+  it("names every writer, in credit order, and the image URL", () => {
+    const essay = toEssay({
+      id: "two",
+      data: {
+        id: "01ULID",
+        title: "Two",
+        content: [],
+        publishedAt: null,
+        updatedAt: new Date(0),
+        featured_image: { id: "m1", src: "/media/two.jpg", alt: "A kitchen" },
+        bylines: [credit("ben", "Ben", 1), credit("ada", "Ada", 0)],
+      },
+    });
+    expect(essayArticleSeo(essay)).toMatchObject({
+      collection: "posts",
+      id: "01ULID",
+      slug: "two",
+      image: "/media/two.jpg",
+      authors: ["Ada", "Ben"],
+    });
   });
 });
