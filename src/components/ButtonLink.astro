@@ -1,0 +1,21 @@
+---
+/** A link styled as a button: "primary" (filled red) or "secondary" (red outline). */
+interface Props {
+  readonly href: string;
+  readonly variant?: "primary" | "secondary";
+  readonly class?: string;
+}
+
+const { href, variant = "secondary", class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    "inline-block rounded-ui border border-brand-red px-4.5 py-2.5 text-ui font-semibold no-underline",
+    variant === "primary"
+      ? "bg-brand-red text-white hover:border-brand-maroon hover:bg-brand-maroon hover:text-white"
+      : "text-brand-red hover:border-brand-maroon hover:text-brand-maroon",
+    className,
+  ]}><slot /></a
+>

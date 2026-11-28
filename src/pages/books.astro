@@ -1,0 +1,32 @@
+---
+// The Books page: the "books" page's title, intro and body (e.g. the donate note), with every book listed
+// between them. Old WordPress book pages redirect to /books/#{slug}.
+import BookCard from "../components/BookCard.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Prose from "../components/Prose.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getBooks } from "../lib/content/books";
+import { getSitePage } from "../lib/content/pages";
+import { sitePath } from "../lib/url";
+import { strings } from "../strings";
+
+const [pageResult, booksResult] = await Promise.all([getSitePage("books"), getBooks()]);
+if (pageResult.kind === "error") throw pageResult.error;
+if (booksResult.kind === "error") throw booksResult.error;
+const page = pageResult.kind === "ok" ? pageResult.page : null;
+if (Astro.cache.enabled) {
+  if (pageResult.kind === "ok") Astro.cache.set(pageResult.cacheHint);
+  Astro.cache.set(booksResult.cacheHint);
+}
+const title = page?.title ?? strings.books.titleFallback;
+---
+
+<BaseLayout path={sitePath("books")} title={title} description={page?.intro ?? null}>
+  <div class="mx-auto max-w-page px-5 pt-14 sm:px-6">
+    <PageHeader title={title} intro={page?.intro ?? null} />
+    <div class="mt-12 border-b border-rule">
+      {booksResult.books.map((book) => <BookCard book={book} />)}
+    </div>
+    {page !== null && page.content.length > 0 && <Prose value={page.content} class="mt-10 max-w-160" />}
+  </div>
+</BaseLayout>

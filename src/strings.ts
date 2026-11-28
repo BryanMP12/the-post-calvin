@@ -50,6 +50,14 @@ export const strings = {
     essayCount: (count: number): string => (count === 1 ? "1 essay" : `${String(count)} essays`),
     noEssays: "No essays in this category yet.",
   },
+  books: {
+    /** The Books page title if the "books" page is missing in the admin */
+    titleFallback: "Books",
+    coverAlt: (title: string): string => `Cover of ${title}`,
+    allWriters: "All writers",
+    /** Accessible name of a book's store links */
+    whereToBuy: (title: string): string => `Where to buy ${title}`,
+  },
   pagination: {
     label: "Pagination",
     newer: "← Newer essays",
