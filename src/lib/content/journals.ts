@@ -1,5 +1,6 @@
 import { getEmDashCollection, getEmDashEntry, type CacheHint, type PortableTextBlock } from "emdash";
 import type { Journal as JournalData } from "../../../emdash-env";
+import { strings } from "../../strings";
 import { isWebUrl, sitePath } from "../url";
 
 /** The genre and medium options, as in the seed (docs/content-model.md). */
@@ -172,4 +173,25 @@ export async function getJournal(slug: string): Promise<JournalResult> {
   if (error !== undefined) return { kind: "error", error };
   if (entry === null) return { kind: "not-found" };
   return { kind: "ok", journal: toJournal(entry), cacheHint };
+}
+
+/** A labelled fact on a journal's page. */
+export interface JournalFact {
+  readonly label: string;
+  readonly value: string;
+}
+
+/** The journal's facts in display order; empty ones are left out. */
+export function journalFacts(journal: Journal): readonly JournalFact[] {
+  const labels = strings.journal.facts;
+  const facts: readonly (readonly [string, string | null])[] = [
+    [labels.genres, journal.genres.length === 0 ? null : journal.genres.join(", ")],
+    [labels.medium, journal.medium],
+    [labels.frequency, journal.frequency],
+    [labels.length, journal.length],
+    [labels.established, journal.established],
+    [labels.circulation, journal.circulation],
+    [labels.payment, journal.payment],
+  ];
+  return facts.flatMap(([label, value]) => (value === null ? [] : [{ label, value }]));
 }

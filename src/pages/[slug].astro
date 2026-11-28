@@ -1,7 +1,8 @@
 ---
 // /{slug}/: essays and pages (WordPress "post name" permalinks share one namespace; see
-// src/lib/content/routing.ts). Journals join them with the Resources work.
+// src/lib/content/routing.ts), and so do journals' notes pages.
 import EssayView from "../components/EssayView.astro";
+import JournalView from "../components/JournalView.astro";
 import PageView from "../components/PageView.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { essayArticleSeo, getAdjacentEssays } from "../lib/content/essay";
@@ -36,9 +37,17 @@ if (Astro.cache.enabled) {
         timeZone={identity.timeZone}
       />
     </BaseLayout>
-  ) : (
+  ) : target.kind === "page" ? (
     <BaseLayout path={target.page.path} title={target.page.title} description={target.page.intro}>
       <PageView page={target.page} />
+    </BaseLayout>
+  ) : (
+    <BaseLayout
+      path={target.journal.path}
+      title={target.journal.title}
+      description={target.journal.about ?? target.journal.tagline}
+    >
+      <JournalView journal={target.journal} />
     </BaseLayout>
   )
 }

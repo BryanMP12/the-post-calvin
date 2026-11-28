@@ -96,6 +96,7 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
   ✅ Books `/books/` (the "books" page's header and body around every book: cover, prices, stores, writers).
   ✅ Resources `/resources/` ("On this page" from the body's h2s, the journals table with search, Genre and
   Media filters and 12-row pages, all as a plain GET form; body sections with the red rules).
+  ✅ Journal notes `/{slug}/` (no mockup: kicker, name, tagline, facts, website, Calvin notes, back link).
 - `<Prose>` + custom blocks needed by migrated content (image with caption, pull quote, embed, divider).
 - SEO: meta, canonical, OG, Article JSON-LD, sitemap, robots, `/feed/` RSS.
 - Images: cap the widths per layout slot with Astro's `image.breakpoints` (each unique image + width is

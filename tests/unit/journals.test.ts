@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   JOURNALS_PER_PAGE,
+  journalFacts,
   journalTableHref,
   journalTablePage,
   matchesFilters,
@@ -127,5 +128,20 @@ describe("journalTableHref", () => {
         "recommend",
       ),
     ).toBe("/resources/?journal=iowa+review&genre=Poetry&page=2#recommend");
+  });
+});
+
+describe("journalFacts", () => {
+  it("lists the filled-in facts in order", () => {
+    expect(
+      journalFacts(
+        journal("Iowa", { genres: ["Fiction", "Poetry"], medium: "Print", payment: "$25 a page" }),
+      ),
+    ).toEqual([
+      { label: "Genres", value: "Fiction, Poetry" },
+      { label: "Medium", value: "Print" },
+      { label: "Payment", value: "$25 a page" },
+    ]);
+    expect(journalFacts(journal("Empty"))).toEqual([]);
   });
 });
