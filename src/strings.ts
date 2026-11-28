@@ -45,11 +45,18 @@ export const strings = {
     essaysBy: (name: string): string => `Essays by ${name}`,
     noEssays: "No essays published yet.",
   },
+  category: {
+    kicker: "Category",
+    essayCount: (count: number): string => (count === 1 ? "1 essay" : `${String(count)} essays`),
+    noEssays: "No essays in this category yet.",
+  },
   pagination: {
     label: "Pagination",
     newer: "← Newer essays",
     older: "Older essays →",
     /** "Page 2", also used as the page title of /page/2/ */
     page: (page: number): string => `Page ${String(page)}`,
+    /** "Page 1 of 4", where the total is known */
+    pageOf: (page: number, total: number): string => `Page ${String(page)} of ${String(total)}`,
   },
 } as const;

@@ -1,0 +1,38 @@
+---
+/** A category page: kicker, name, optional description, essay count, then its essays and pagination. */
+import type { Category } from "../lib/content/categories";
+import type { PostCard } from "../lib/content/posts";
+import type { PageLinks } from "../lib/pagination";
+import { strings } from "../strings";
+import Pagination from "./Pagination.astro";
+import PostList from "./PostList.astro";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props {
+  readonly category: Category;
+  readonly cards: readonly PostCard[];
+  readonly links: PageLinks;
+  readonly timeZone: string | undefined;
+}
+
+const { category, cards, links, timeZone } = Astro.props;
+---
+
+<div class="mx-auto max-w-content px-5 pt-14 sm:px-6">
+  <p class="text-kicker font-semibold tracking-kicker text-brand-maroon uppercase">{strings.category.kicker}</p>
+  <h1 class="mt-1.5 font-serif text-title-compact font-semibold tracking-display text-ink sm:text-title">
+    {category.name}
+  </h1>
+  {category.description !== null && <p class="mt-4 font-serif text-lead text-ink-soft">{category.description}</p>}
+  <SectionHeading class="mt-12">{strings.category.essayCount(category.count)}</SectionHeading>
+  {
+    cards.length === 0 ? (
+      <p class="pt-6 font-serif text-excerpt text-ink-soft">{strings.category.noEssays}</p>
+    ) : (
+      <>
+        <PostList cards={cards} timeZone={timeZone} />
+        <Pagination links={links} />
+      </>
+    )
+  }
+</div>

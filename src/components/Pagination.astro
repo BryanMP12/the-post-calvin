@@ -11,7 +11,13 @@ const { links } = Astro.props;
 ---
 
 <nav aria-label={strings.pagination.label} class="flex items-center justify-between gap-4 pt-7 text-ui font-medium">
-  <span class="text-muted">{strings.pagination.page(links.page)}</span>
+  <span class="text-muted">
+    {
+      links.totalPages === null
+        ? strings.pagination.page(links.page)
+        : strings.pagination.pageOf(links.page, links.totalPages)
+    }
+  </span>
   <span class="flex gap-6">
     {
       links.newer !== null && (
