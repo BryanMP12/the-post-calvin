@@ -1,0 +1,1410 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "the post calvin",
+    "description": "Schema and fixture content for the post calvin. Fixture text is sample prose, not real essays."
+  },
+  "settings": {
+    "title": "the post calvin",
+    "tagline": "Personal essays by Calvin University alumni writers, since 2013.",
+    "postsPerPage": 8
+  },
+  "collections": [
+    {
+      "slug": "posts",
+      "label": "Essays",
+      "labelSingular": "Essay",
+      "description": "Personal essays. Each has one or more writers (bylines), a category and optional tags.",
+      "supports": ["drafts", "revisions", "preview", "scheduling", "search", "seo"],
+      "urlPattern": "/{slug}/",
+      "commentsEnabled": true,
+      "dateField": "publishedAt",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "excerpt",
+          "label": "Excerpt",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "featured_image",
+          "label": "Featured image",
+          "type": "image"
+        },
+        {
+          "slug": "content",
+          "label": "Essay",
+          "type": "portableText",
+          "required": true,
+          "searchable": true
+        }
+      ]
+    },
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "description": "Standalone pages such as About, Books, Resources and Donate.",
+      "supports": ["drafts", "revisions", "preview", "seo"],
+      "urlPattern": "/{slug}/",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText"
+        }
+      ]
+    },
+    {
+      "slug": "books",
+      "label": "Books",
+      "labelSingular": "Book",
+      "description": "The essay collections, shown on the Books page and in the footer.",
+      "supports": ["drafts", "revisions"],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "short_title",
+          "label": "Short title",
+          "type": "string"
+        },
+        {
+          "slug": "cover",
+          "label": "Cover",
+          "type": "image"
+        },
+        {
+          "slug": "years",
+          "label": "Years covered",
+          "type": "string"
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "text"
+        },
+        {
+          "slug": "credits",
+          "label": "Credits",
+          "type": "text"
+        },
+        {
+          "slug": "size_note",
+          "label": "Size",
+          "type": "string"
+        },
+        {
+          "slug": "editions",
+          "label": "Editions and prices",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "format",
+                "label": "Format",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "price",
+                "label": "Price",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "retailers",
+          "label": "Where to buy",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "name",
+                "label": "Store",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "url",
+                "label": "Link",
+                "type": "url",
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "slug": "contributors",
+          "label": "Contributors",
+          "type": "text"
+        },
+        {
+          "slug": "sort_order",
+          "label": "Order",
+          "type": "integer",
+          "defaultValue": 0
+        }
+      ]
+    },
+    {
+      "slug": "journals",
+      "label": "Journals",
+      "labelSingular": "Journal",
+      "description": "Literary journals for the Calvin Writers Recommend list on the Resources page. Each has its own notes page.",
+      "supports": ["drafts", "revisions", "seo"],
+      "urlPattern": "/{slug}/",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Journal name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "genres",
+          "label": "Genres accepted",
+          "type": "multiSelect",
+          "validation": {
+            "options": ["Fiction", "Nonfiction", "Poetry", "Review"]
+          }
+        },
+        {
+          "slug": "medium",
+          "label": "Medium",
+          "type": "select",
+          "validation": {
+            "options": ["Print", "Online", "Print and online"]
+          }
+        },
+        {
+          "slug": "frequency",
+          "label": "How often",
+          "type": "string"
+        },
+        {
+          "slug": "length",
+          "label": "Length limits",
+          "type": "string"
+        },
+        {
+          "slug": "tagline",
+          "label": "Tagline",
+          "type": "string"
+        },
+        {
+          "slug": "established",
+          "label": "Established",
+          "type": "string"
+        },
+        {
+          "slug": "circulation",
+          "label": "Circulation",
+          "type": "string"
+        },
+        {
+          "slug": "payment",
+          "label": "Payment",
+          "type": "string"
+        },
+        {
+          "slug": "website",
+          "label": "Website",
+          "type": "url"
+        },
+        {
+          "slug": "about",
+          "label": "About",
+          "type": "text"
+        },
+        {
+          "slug": "notes",
+          "label": "Calvin notes",
+          "type": "portableText"
+        }
+      ]
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "category",
+      "label": "Categories",
+      "labelSingular": "Category",
+      "hierarchical": false,
+      "collections": ["posts"],
+      "terms": [
+        {
+          "slug": "placeless",
+          "label": "Placeless"
+        },
+        {
+          "slug": "grand-rapids",
+          "label": "Grand Rapids",
+          "description": "Essays written from Grand Rapids, Michigan."
+        },
+        {
+          "slug": "honduras",
+          "label": "Honduras"
+        }
+      ]
+    },
+    {
+      "name": "tag",
+      "label": "Tags",
+      "labelSingular": "Tag",
+      "hierarchical": false,
+      "collections": ["posts"],
+      "terms": [
+        {
+          "slug": "faith",
+          "label": "faith"
+        },
+        {
+          "slug": "family",
+          "label": "family"
+        },
+        {
+          "slug": "place",
+          "label": "place"
+        },
+        {
+          "slug": "work",
+          "label": "work"
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Header navigation",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Books",
+          "url": "/books/"
+        },
+        {
+          "type": "custom",
+          "label": "Resources",
+          "url": "/resources/"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "label": "Footer links",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Donate",
+          "url": "/donate/"
+        },
+        {
+          "type": "custom",
+          "label": "RSS feed",
+          "url": "/feed/"
+        }
+      ]
+    }
+  ],
+  "widgetAreas": [
+    {
+      "name": "footer",
+      "label": "Footer",
+      "description": "The short text beside the Calvin logo in the footer.",
+      "widgets": [
+        {
+          "type": "content",
+          "title": "Published with",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k79",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "k78",
+                  "href": "https://calvin.edu/academics/departments-programs/english/"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k80",
+                  "text": "Published with the "
+                },
+                {
+                  "_type": "span",
+                  "_key": "k81",
+                  "text": "Calvin University English Department",
+                  "marks": ["k78"]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k82",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "bylines": [
+    {
+      "id": "byline-ada",
+      "slug": "ada-vander-berg",
+      "displayName": "Ada Vander Berg",
+      "bio": "Ada teaches high school English in Grand Rapids and writes about weather, buses and her grandmother's recipes.",
+      "websiteUrl": "https://example.com/ada"
+    },
+    {
+      "id": "byline-ben",
+      "slug": "ben-okafor",
+      "displayName": "Ben Okafor",
+      "bio": "Ben works in public health in Tegucigalpa."
+    },
+    {
+      "id": "byline-cora",
+      "slug": "cora-lindstrom",
+      "displayName": "Cora Lindstrom",
+      "isGuest": true
+    }
+  ],
+  "content": {
+    "posts": [
+      {
+        "id": "post-long",
+        "slug": "missing-the-bus",
+        "status": "published",
+        "data": {
+          "title": "Missing the Bus",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2",
+                  "text": "The first winter after graduation I kept a list of every bus I missed. It was not a sad list. It was a way of learning a city by its timetables, the way you learn a person by the things they are late for."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4",
+                  "text": "This sample essay is long on purpose. It stands in for the archive's longest pieces so the reading layout is tested with real length: many paragraphs, a section heading, a quotation and a break, the way a personal essay actually unfolds over several screens."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6",
+                  "text": "Paragraph 3 keeps going in the same plain voice. A line of about sixty-five characters is easy to follow, and the space between paragraphs, rather than an indent, tells the reader where one thought ends and the next begins."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k7",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8",
+                  "text": "Paragraph 4 keeps going in the same plain voice. A line of about sixty-five characters is easy to follow, and the space between paragraphs, rather than an indent, tells the reader where one thought ends and the next begins."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k9",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k10",
+                  "text": "Paragraph 5 keeps going in the same plain voice. A line of about sixty-five characters is easy to follow, and the space between paragraphs, rather than an indent, tells the reader where one thought ends and the next begins."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k11",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k12",
+                  "text": "Paragraph 6 keeps going in the same plain voice. A line of about sixty-five characters is easy to follow, and the space between paragraphs, rather than an indent, tells the reader where one thought ends and the next begins."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k13",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k14",
+                  "text": "What the timetables taught me"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k15",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k16",
+                  "text": "Paragraph 7 keeps going in the same plain voice. A line of about sixty-five characters is easy to follow, and the space between paragraphs, rather than an indent, tells the reader where one thought ends and the next begins."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k17",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k18",
+                  "text": "Paragraph 8 keeps going in the same plain voice. A line of about sixty-five characters is easy to follow, and the space between paragraphs, rather than an indent, tells the reader where one thought ends and the next begins."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k19",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k20",
+                  "text": "Paragraph 9 keeps going in the same plain voice. A line of about sixty-five characters is easy to follow, and the space between paragraphs, rather than an indent, tells the reader where one thought ends and the next begins."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k21",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k22",
+                  "text": "Paragraph 10 keeps going in the same plain voice. A line of about sixty-five characters is easy to follow, and the space between paragraphs, rather than an indent, tells the reader where one thought ends and the next begins."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k23",
+              "style": "blockquote",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k24",
+                  "text": "You learn a city by the things it is late for."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k25",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k26",
+                  "text": "Paragraph 11 keeps going in the same plain voice. A line of about sixty-five characters is easy to follow, and the space between paragraphs, rather than an indent, tells the reader where one thought ends and the next begins."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k27",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k28",
+                  "text": "Paragraph 12 keeps going in the same plain voice. A line of about sixty-five characters is easy to follow, and the space between paragraphs, rather than an indent, tells the reader where one thought ends and the next begins."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k29",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k30",
+                  "text": "Paragraph 13 keeps going in the same plain voice. A line of about sixty-five characters is easy to follow, and the space between paragraphs, rather than an indent, tells the reader where one thought ends and the next begins."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k32",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "k31",
+                  "href": "/about/"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k33",
+                  "text": "Halfway through, a link to "
+                },
+                {
+                  "_type": "span",
+                  "_key": "k34",
+                  "text": "the about page",
+                  "marks": ["k31"]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k35",
+                  "text": " checks that links inside essays look like links."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k36",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k37",
+                  "text": "Paragraph 14 keeps going in the same plain voice. A line of about sixty-five characters is easy to follow, and the space between paragraphs, rather than an indent, tells the reader where one thought ends and the next begins."
+                }
+              ]
+            }
+          ],
+          "excerpt": "A winter of timetables, and what they teach about a new city."
+        },
+        "bylines": [
+          {
+            "byline": "byline-ada"
+          }
+        ],
+        "taxonomies": {
+          "category": ["grand-rapids"],
+          "tag": ["place", "work"]
+        }
+      },
+      {
+        "id": "post-two-writers",
+        "slug": "two-voices-one-kitchen",
+        "status": "published",
+        "data": {
+          "title": "Two Voices, One Kitchen",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k38",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k39",
+                  "text": "This fixture has two writers, so pages must list both bylines in order."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k40",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k41",
+                  "text": "The second paragraph is short."
+                }
+              ]
+            }
+          ],
+          "excerpt": "A shared essay, written back and forth over a summer of cooking."
+        },
+        "bylines": [
+          {
+            "byline": "byline-ada"
+          },
+          {
+            "byline": "byline-ben"
+          }
+        ],
+        "taxonomies": {
+          "category": ["placeless"],
+          "tag": ["family"]
+        }
+      },
+      {
+        "id": "post-no-excerpt",
+        "slug": "an-essay-without-an-excerpt",
+        "status": "published",
+        "data": {
+          "title": "An Essay Without an Excerpt",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k42",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k43",
+                  "text": "When an essay has no excerpt, lists show the start of the essay instead. This sentence is that start, and it is long enough to need trimming at some point in a card."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k44",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k45",
+                  "text": "A second paragraph that lists never show."
+                }
+              ]
+            }
+          ]
+        },
+        "bylines": [
+          {
+            "byline": "byline-ben"
+          }
+        ],
+        "taxonomies": {
+          "category": ["honduras"],
+          "tag": ["faith"]
+        }
+      },
+      {
+        "id": "post-filler-1",
+        "slug": "sample-essay-1",
+        "status": "published",
+        "data": {
+          "title": "Sample Essay 1",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k46",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k47",
+                  "text": "Sample essay 1 exists to fill the archive."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k48",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k49",
+                  "text": "It has two short paragraphs."
+                }
+              ]
+            }
+          ],
+          "excerpt": "Fixture essay number 1, so lists have enough entries to paginate."
+        },
+        "bylines": [
+          {
+            "byline": "byline-ben"
+          }
+        ],
+        "taxonomies": {
+          "category": ["placeless"],
+          "tag": ["work"]
+        }
+      },
+      {
+        "id": "post-filler-2",
+        "slug": "sample-essay-2",
+        "status": "published",
+        "data": {
+          "title": "Sample Essay 2",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k50",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k51",
+                  "text": "Sample essay 2 exists to fill the archive."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k52",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k53",
+                  "text": "It has two short paragraphs."
+                }
+              ]
+            }
+          ],
+          "excerpt": "Fixture essay number 2, so lists have enough entries to paginate."
+        },
+        "bylines": [
+          {
+            "byline": "byline-ben"
+          }
+        ],
+        "taxonomies": {
+          "category": ["grand-rapids"],
+          "tag": ["work"]
+        }
+      },
+      {
+        "id": "post-filler-3",
+        "slug": "sample-essay-3",
+        "status": "published",
+        "data": {
+          "title": "Sample Essay 3",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k54",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k55",
+                  "text": "Sample essay 3 exists to fill the archive."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k56",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k57",
+                  "text": "It has two short paragraphs."
+                }
+              ]
+            }
+          ],
+          "excerpt": "Fixture essay number 3, so lists have enough entries to paginate."
+        },
+        "bylines": [
+          {
+            "byline": "byline-cora"
+          }
+        ],
+        "taxonomies": {
+          "category": ["placeless"],
+          "tag": ["work"]
+        }
+      },
+      {
+        "id": "post-filler-4",
+        "slug": "sample-essay-4",
+        "status": "published",
+        "data": {
+          "title": "Sample Essay 4",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k58",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k59",
+                  "text": "Sample essay 4 exists to fill the archive."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k60",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k61",
+                  "text": "It has two short paragraphs."
+                }
+              ]
+            }
+          ],
+          "excerpt": "Fixture essay number 4, so lists have enough entries to paginate."
+        },
+        "bylines": [
+          {
+            "byline": "byline-ben"
+          }
+        ],
+        "taxonomies": {
+          "category": ["grand-rapids"],
+          "tag": ["work"]
+        }
+      },
+      {
+        "id": "post-filler-5",
+        "slug": "sample-essay-5",
+        "status": "published",
+        "data": {
+          "title": "Sample Essay 5",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k62",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k63",
+                  "text": "Sample essay 5 exists to fill the archive."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k64",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k65",
+                  "text": "It has two short paragraphs."
+                }
+              ]
+            }
+          ],
+          "excerpt": "Fixture essay number 5, so lists have enough entries to paginate."
+        },
+        "bylines": [
+          {
+            "byline": "byline-ben"
+          }
+        ],
+        "taxonomies": {
+          "category": ["placeless"],
+          "tag": ["work"]
+        }
+      },
+      {
+        "id": "post-filler-6",
+        "slug": "sample-essay-6",
+        "status": "published",
+        "data": {
+          "title": "Sample Essay 6",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k66",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k67",
+                  "text": "Sample essay 6 exists to fill the archive."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k68",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k69",
+                  "text": "It has two short paragraphs."
+                }
+              ]
+            }
+          ],
+          "excerpt": "Fixture essay number 6, so lists have enough entries to paginate."
+        },
+        "bylines": [
+          {
+            "byline": "byline-cora"
+          }
+        ],
+        "taxonomies": {
+          "category": ["grand-rapids"],
+          "tag": ["work"]
+        }
+      },
+      {
+        "id": "post-filler-7",
+        "slug": "sample-essay-7",
+        "status": "published",
+        "data": {
+          "title": "Sample Essay 7",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k70",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k71",
+                  "text": "Sample essay 7 exists to fill the archive."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k72",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k73",
+                  "text": "It has two short paragraphs."
+                }
+              ]
+            }
+          ],
+          "excerpt": "Fixture essay number 7, so lists have enough entries to paginate."
+        },
+        "bylines": [
+          {
+            "byline": "byline-ben"
+          }
+        ],
+        "taxonomies": {
+          "category": ["placeless"],
+          "tag": ["work"]
+        }
+      },
+      {
+        "id": "post-filler-8",
+        "slug": "sample-essay-8",
+        "status": "published",
+        "data": {
+          "title": "Sample Essay 8",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k74",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k75",
+                  "text": "Sample essay 8 exists to fill the archive."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k76",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k77",
+                  "text": "It has two short paragraphs."
+                }
+              ]
+            }
+          ],
+          "excerpt": "Fixture essay number 8, so lists have enough entries to paginate."
+        },
+        "bylines": [
+          {
+            "byline": "byline-ben"
+          }
+        ],
+        "taxonomies": {
+          "category": ["grand-rapids"],
+          "tag": ["work"]
+        }
+      }
+    ],
+    "pages": [
+      {
+        "id": "page-about",
+        "slug": "about",
+        "status": "published",
+        "data": {
+          "title": "About",
+          "intro": "Who we are and what we publish.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k83",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k84",
+                  "text": "the post calvin publishes personal essays by Calvin University alumni writers."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k85",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k86",
+                  "text": "This is fixture text for the About page."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-books",
+        "slug": "books",
+        "status": "published",
+        "data": {
+          "title": "Books",
+          "intro": "Two collections of essays from the post calvin, published with the Calvin University English Department.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k87",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k88",
+                  "text": "Support the post calvin"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k89",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k90",
+                  "text": "A line from the editors on what donations pay for (fixture text)."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-resources",
+        "slug": "resources",
+        "status": "published",
+        "data": {
+          "title": "Resources for writers",
+          "intro": "How Calvin writers can send their work to literary journals, plus Calvin Writers Recommend, our list of journals chosen by Calvin alumni.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k91",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k92",
+                  "text": "Format your submission"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k93",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k94",
+                  "text": "Nearly every journal asks for a cover letter (fixture text)."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k95",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k96",
+                  "text": "Responses and expectations"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k97",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k98",
+                  "text": "Expect to wait several months (fixture text)."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-donate",
+        "slug": "donate",
+        "status": "published",
+        "data": {
+          "title": "Donate",
+          "intro": "Help keep the post calvin publishing.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k99",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k100",
+                  "text": "Fixture text for the Donate page."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "books": [
+      {
+        "id": "book-2016",
+        "slug": "essays-2016-2019",
+        "status": "published",
+        "data": {
+          "title": "the post calvin: Essays 2016–2019",
+          "short_title": "Essays 2016–2019",
+          "years": "2016–2019",
+          "description": "Forty-four Calvin University graduates under thirty write about faith, illness, marriage and singleness, from Grand Rapids to Manhattan, Honduras and Germany.",
+          "credits": "Edited by Josh deLacy, Will Montei and Abby Zwart · Illustrated by Paula Manni",
+          "size_note": "44 writers",
+          "editions": [
+            {
+              "format": "Hardcover",
+              "price": "$24.99"
+            },
+            {
+              "format": "Paperback",
+              "price": "$16.99"
+            }
+          ],
+          "retailers": [
+            {
+              "name": "Schuler Books",
+              "url": "https://example.com/schuler"
+            }
+          ],
+          "contributors": "Fixture contributor list.",
+          "sort_order": 1
+        }
+      },
+      {
+        "id": "book-2013",
+        "slug": "essays-2013-2016",
+        "status": "published",
+        "data": {
+          "title": "the post calvin: Selected Essays 2013–2016",
+          "short_title": "Selected Essays 2013–2016",
+          "years": "2013–2016",
+          "description": "Eighty-eight pieces in fourteen sections, chosen from the journal's first three years.",
+          "credits": "Edited by Josh deLacy, Will Montei, Debra Rienstra and Abby Zwart · Illustrated by Maria Smilde",
+          "size_note": "88 pieces",
+          "editions": [
+            {
+              "format": "Paperback",
+              "price": "$13.99"
+            },
+            {
+              "format": "Ebook",
+              "price": "$4.99"
+            }
+          ],
+          "retailers": [
+            {
+              "name": "Calvin Campus Store",
+              "url": "https://example.com/campus-store"
+            }
+          ],
+          "contributors": "Fixture contributor list.",
+          "sort_order": 2
+        }
+      }
+    ],
+    "journals": [
+      {
+        "id": "journal-a",
+        "slug": "sample-review",
+        "status": "published",
+        "data": {
+          "title": "The Sample Review",
+          "genres": ["Fiction", "Nonfiction", "Poetry"],
+          "medium": "Print",
+          "frequency": "3 a year",
+          "length": "Up to 25 pages",
+          "website": "https://example.com/review",
+          "about": "A fixture journal that takes everything.",
+          "notes": [
+            {
+              "_type": "block",
+              "_key": "k101",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k102",
+                  "text": "Calvin notes for the fixture journal."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "journal-b",
+        "slug": "online-poems-weekly",
+        "status": "published",
+        "data": {
+          "title": "Online Poems Weekly",
+          "genres": ["Poetry"],
+          "medium": "Online",
+          "frequency": "Weekly",
+          "about": "A fixture journal for poetry only.",
+          "notes": [
+            {
+              "_type": "block",
+              "_key": "k103",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k104",
+                  "text": "Calvin notes for a poetry journal."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
