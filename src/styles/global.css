@@ -44,6 +44,8 @@
   --text-excerpt: 1.125rem; /* 18 */
   --text-teaser: 1.1875rem; /* 19: newer/older essay titles */
   --text-excerpt--line-height: 1.55;
+  --text-lead: 1.3125rem; /* 21: lead paragraphs (writer bio, page intros) */
+  --text-lead--line-height: 1.55;
   --text-body: 1.3125rem; /* 21: essay body */
   --text-body--line-height: 1.65;
   --text-card-compact: 1.3125rem; /* 21: card titles on phones */

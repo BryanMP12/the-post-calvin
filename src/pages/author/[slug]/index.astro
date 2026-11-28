@@ -1,0 +1,24 @@
+---
+// A writer's page: /author/{slug}/ (WordPress author URLs; the slug is the byline's).
+import WriterView from "../../../components/WriterView.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getSiteIdentity } from "../../../lib/content/site";
+import { getWriterPage, writerArchiveBase, writerPath } from "../../../lib/content/writers";
+import { pageLinks } from "../../../lib/pagination";
+
+const slug = Astro.params["slug"] ?? "";
+const { identity } = await getSiteIdentity();
+const result = await getWriterPage({ slug, page: 1, perPage: identity.postsPerPage });
+if (result.kind === "error") throw result.error;
+if (result.kind === "not-found") return new Response(null, { status: 404 });
+if (Astro.cache.enabled) Astro.cache.set(result.cacheHint);
+---
+
+<BaseLayout path={writerPath(slug)} title={result.writer.name} description={result.writer.bio}>
+  <WriterView
+    writer={result.writer}
+    cards={result.cards}
+    links={pageLinks(writerArchiveBase(slug), 1, result.hasMore)}
+    timeZone={identity.timeZone}
+  />
+</BaseLayout>

@@ -93,7 +93,7 @@ Writers are EmDash bylines (no user account needed). Built in: name, slug (= the
 bio, website, photo.
 
 One custom byline field, **created in the admin on every site** (the seed format can't declare byline
-fields): **Class year** (`class_year`, whole number, optional): "Calvin graduation year, shown as 'Class of
+fields): **Class year** (`class_year`, text, optional; EmDash byline fields can't be numbers, so it holds a year like "2015" and the site ignores anything that isn't a four-digit year): "Calvin graduation year, shown as 'Class of
 2015' on the writer's page."
 
 ## Menus and widget areas

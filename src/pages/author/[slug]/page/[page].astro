@@ -1,0 +1,34 @@
+---
+// Older pages of a writer's essays: /author/{slug}/page/{n}/. /page/1/ redirects; past the end is a 404.
+import WriterView from "../../../../components/WriterView.astro";
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import { getSiteIdentity } from "../../../../lib/content/site";
+import { getWriterPage, writerArchiveBase } from "../../../../lib/content/writers";
+import { archivePagePath, pageLinks, parsePageParam } from "../../../../lib/pagination";
+import { strings } from "../../../../strings";
+
+const slug = Astro.params["slug"] ?? "";
+const base = writerArchiveBase(slug);
+const param = parsePageParam(Astro.params["page"]);
+if (param.kind === "first") return Astro.redirect(archivePagePath(base, 1), 301);
+if (param.kind === "invalid") return new Response(null, { status: 404 });
+
+const { identity } = await getSiteIdentity();
+const result = await getWriterPage({ slug, page: param.page, perPage: identity.postsPerPage });
+if (result.kind === "error") throw result.error;
+if (result.kind === "not-found") return new Response(null, { status: 404 });
+if (Astro.cache.enabled) Astro.cache.set(result.cacheHint);
+---
+
+<BaseLayout
+  path={archivePagePath(base, param.page)}
+  title={`${result.writer.name}, ${strings.pagination.page(param.page).toLowerCase()}`}
+  description={result.writer.bio}
+>
+  <WriterView
+    writer={result.writer}
+    cards={result.cards}
+    links={pageLinks(base, param.page, result.hasMore)}
+    timeZone={identity.timeZone}
+  />
+</BaseLayout>
