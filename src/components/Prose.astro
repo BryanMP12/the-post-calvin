@@ -6,6 +6,7 @@
  */
 import type { PortableTextBlock } from "emdash";
 import { PortableText } from "emdash/ui";
+import ProseBlock from "./prose/ProseBlock.astro";
 import Pullquote from "./prose/Pullquote.astro";
 import SectionBreak from "./prose/SectionBreak.astro";
 
@@ -15,7 +16,7 @@ interface Props {
 }
 
 const { value, class: className } = Astro.props;
-const components = { type: { pullquote: Pullquote, break: SectionBreak } };
+const components = { block: ProseBlock, type: { pullquote: Pullquote, break: SectionBreak } };
 ---
 
 <div class:list={["prose prose-essay max-w-none", className]}>

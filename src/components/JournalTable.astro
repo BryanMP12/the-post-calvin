@@ -1,0 +1,131 @@
+---
+/**
+ * "Calvin Writers Recommend": the journals table with search, Genre and Media filters (a plain GET form, so
+ * it works without JavaScript) and 12-row pages. Filtering and paging happen on the server
+ * (src/lib/content/journals.ts).
+ */
+import {
+  JOURNAL_GENRES,
+  JOURNAL_MEDIA_FILTERS,
+  JOURNALS_PER_PAGE,
+  journalTableHref,
+  type JournalFilters,
+  type JournalTablePage,
+} from "../lib/content/journals";
+import { strings } from "../strings";
+
+interface Props {
+  readonly id: string;
+  /** The page the table lives on, for the form and paging links. */
+  readonly basePath: string;
+  readonly filters: JournalFilters;
+  readonly table: JournalTablePage;
+}
+
+const { id, basePath, filters, table } = Astro.props;
+const hasFilters = filters.query !== "" || filters.genre !== null || filters.media !== null;
+const inputClass = "h-11 rounded-ui border border-border bg-white px-3 text-base text-ink";
+---
+
+<section id={id} aria-labelledby={`${id}-heading`} class="mt-16 scroll-mt-6 border-t-4 border-brand-red pt-8">
+  <h2 id={`${id}-heading`} class="font-serif text-home font-semibold text-ink">{strings.resources.recommendHeading}</h2>
+  <form role="search" method="get" action={`${basePath}#${id}`} class="mt-5 flex flex-wrap items-end gap-2.5">
+    <div class="flex grow basis-60 flex-col gap-1.5">
+      <label for={`${id}-q`} class="text-small font-semibold">{strings.resources.findJournal}</label>
+      <input id={`${id}-q`} name="journal" type="search" value={filters.query} class={inputClass} />
+    </div>
+    <div class="flex flex-col gap-1.5">
+      <label for={`${id}-genre`} class="text-small font-semibold">{strings.resources.genre}</label>
+      <select id={`${id}-genre`} name="genre" class={inputClass}>
+        <option value="">{strings.resources.all}</option>
+        {JOURNAL_GENRES.map((genre) => <option selected={filters.genre === genre}>{genre}</option>)}
+      </select>
+    </div>
+    <div class="flex flex-col gap-1.5">
+      <label for={`${id}-media`} class="text-small font-semibold">{strings.resources.media}</label>
+      <select id={`${id}-media`} name="media" class={inputClass}>
+        <option value="">{strings.resources.all}</option>
+        {JOURNAL_MEDIA_FILTERS.map((media) => <option selected={filters.media === media}>{media}</option>)}
+      </select>
+    </div>
+    <button
+      type="submit"
+      class="h-11 cursor-pointer rounded-ui bg-brand-red px-4.5 text-ui font-semibold text-white hover:bg-brand-maroon"
+    >
+      {strings.resources.applyFilters}
+    </button>
+    {
+      hasFilters && (
+        <a href={`${basePath}#${id}`} class="self-center text-small font-semibold">
+          {strings.resources.clearFilters}
+        </a>
+      )
+    }
+  </form>
+
+  {
+    table.rows.length === 0 ? (
+      <p class="mt-6 rounded-ui bg-tint p-5 font-serif text-excerpt text-ink-soft">{strings.resources.noMatches}</p>
+    ) : (
+      <div class="mt-5 overflow-x-auto">
+        <table class="w-full min-w-190 border-collapse text-table">
+          <thead>
+            <tr class="text-left text-table-head tracking-table-head text-muted uppercase">
+              <th scope="col" class="border-b-2 border-brand-maroon py-2.5 pr-3">{strings.resources.columns.journal}</th>
+              <th scope="col" class="border-b-2 border-brand-maroon p-2.5 px-3">{strings.resources.columns.genre}</th>
+              <th scope="col" class="border-b-2 border-brand-maroon p-2.5 px-3">{strings.resources.columns.media}</th>
+              <th scope="col" class="border-b-2 border-brand-maroon p-2.5 px-3">{strings.resources.columns.length}</th>
+              <th scope="col" class="border-b-2 border-brand-maroon p-2.5 px-3">{strings.resources.columns.about}</th>
+              <th scope="col" class="border-b-2 border-brand-maroon py-2.5 pl-3">
+                <span class="sr-only">{strings.resources.columns.links}</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((journal) => (
+              <tr class="align-top">
+                <th
+                  scope="row"
+                  class="min-w-37.5 border-b border-rule py-3.5 pr-3 text-left font-serif text-bio font-semibold"
+                >
+                  {journal.title}
+                </th>
+                <td class="border-b border-rule px-3 py-3.5 text-ink-soft">{journal.genres.join(", ")}</td>
+                <td class="border-b border-rule px-3 py-3.5 whitespace-nowrap text-ink-soft">{journal.medium}</td>
+                <td class="border-b border-rule px-3 py-3.5 text-ink-soft">{journal.length}</td>
+                <td class="border-b border-rule px-3 py-3.5 text-ink-soft">{journal.about}</td>
+                <td class="border-b border-rule py-3.5 pl-3 whitespace-nowrap">
+                  <a href={journal.path}>{strings.resources.calvinNotes}</a>
+                  {journal.website !== null && (
+                    <>
+                      <br />
+                      <a href={journal.website} aria-label={strings.resources.websiteOf(journal.title)}>
+                        {strings.resources.website}
+                      </a>
+                    </>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+
+  {
+    table.total > 0 && (
+      <div class="mt-4 flex flex-wrap justify-between gap-3 text-small text-muted">
+        <span>{strings.resources.showing(table.from, table.to, table.total)}</span>
+        <span class="flex gap-6 font-semibold">
+          {table.previous !== null && (
+            <a href={journalTableHref(basePath, table.previous, id)}>{strings.resources.previous(JOURNALS_PER_PAGE)}</a>
+          )}
+          {table.next !== null && (
+            <a href={journalTableHref(basePath, table.next, id)}>{strings.resources.next(JOURNALS_PER_PAGE)}</a>
+          )}
+        </span>
+      </div>
+    )
+  }
+</section>

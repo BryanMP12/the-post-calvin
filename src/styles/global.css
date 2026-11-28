@@ -35,6 +35,9 @@
   --font-sans: var(--ff-inter), system-ui, sans-serif;
 
   /* Sizes in rem (16px base) so readers' browser text size still applies. */
+  --text-table-head: 0.75rem; /* 12: table column headings */
+  --text-table: 0.875rem; /* 14: table cells */
+  --text-table--line-height: 1.45;
   --text-kicker: 0.8125rem; /* 13: kickers, small meta */
   --text-small: 0.875rem; /* 14: captions, labels */
   --text-ui: 0.9375rem; /* 15: nav, meta, buttons */
@@ -65,6 +68,7 @@
 
   --tracking-kicker: 0.08em; /* uppercase kickers */
   --tracking-display: -0.01em; /* wordmark and large titles */
+  --tracking-table-head: 0.06em; /* uppercase table headings */
 
   /* Layout widths (max-w-*) */
   --container-content: 720px; /* home, essay, lists */
@@ -233,5 +237,31 @@
 
   & > :last-child {
     margin-bottom: 0;
+  }
+}
+
+/*
+ * Resources-style pages: each h2 in the body starts a section with a thick red rule, as in the design.
+ * Body text is 19px/1.6 here (reference material, not an essay).
+ */
+.prose-sections {
+  font-size: var(--text-teaser);
+  line-height: var(--text-teaser--line-height);
+
+  & :where(h2) {
+    margin: 72px 0 0;
+    padding-top: 32px;
+    border-top: 4px solid var(--color-brand-red);
+    font-size: var(--text-home);
+    line-height: 1.2;
+  }
+
+  & :where(h2 + *) {
+    margin-top: 0.6em;
+  }
+
+  & :where(h3) {
+    margin-top: 40px;
+    font-size: var(--text-card);
   }
 }

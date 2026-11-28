@@ -1,0 +1,29 @@
+---
+/**
+ * Portable Text text blocks: h2 headings get an anchor id (from their text, see src/lib/content/headings.ts)
+ * so pages can link to sections; every other style is EmDash's own block component.
+ */
+import { Block, type Block as BlockNode } from "emdash/ui";
+import { headingId, headingText } from "../../lib/content/headings";
+
+interface Props {
+  readonly node: BlockNode;
+  readonly index: number;
+  readonly isInline: boolean;
+}
+
+const { node } = Astro.props;
+const id = node.style === "h2" ? headingId(headingText(node)) : null;
+---
+
+{
+  id === null ? (
+    <Block {...Astro.props}>
+      <slot />
+    </Block>
+  ) : (
+    <h2 id={id}>
+      <slot />
+    </h2>
+  )
+}
