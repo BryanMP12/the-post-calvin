@@ -59,7 +59,7 @@
           "binding": "DB",
           "database_name": "the-post-calvin-staging",
           // Printed by `wrangler d1 create the-post-calvin-staging` (runbook step 2). Not a secret.
-          "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+          "database_id": "31291b5e-7692-49d9-81e1-ead5f0042a94",
         },
       ],
       "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "the-post-calvin-staging-media" }],
@@ -67,7 +67,7 @@
         {
           "binding": "SESSION",
           // Printed by `wrangler kv namespace create the-post-calvin-staging-session` (runbook step 2). Not a secret.
-          "id": "REPLACE_WITH_KV_NAMESPACE_ID",
+          "id": "127476716e314aea9129be5660f50112",
         },
       ],
       // Shares the account's Cloudflare Images budget with production (5,000 transformations/month on free).
