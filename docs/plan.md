@@ -33,13 +33,14 @@ category/tag/date/feed URLs in use (from Search Console / logs), and what "Archi
 
 Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
 
-### M0 — Foundation 🟡
+### M0 — Foundation ✅
 
 - ✅ Repo setup: pnpm workspace (site + `tools/migrate`), Node 26, TS strict config, oxlint/oxfmt, Vitest,
   Playwright, `pnpm check`, CI, branch protection on `main`, pre-commit format hook.
-- 🟡 Agent setup (tool-agnostic, see AGENTS.md "Agent workflow"): `scripts/agent/`, `docs/workflows/`,
+- ✅ Agent setup (tool-agnostic, see AGENTS.md "Agent workflow"): `scripts/agent/`, `docs/workflows/`,
   `.mcp.json`, EmDash skills in `.agents/skills/`, then the first tool adapter (`.claude/`) implementing
-  the permission policy. Verify a fresh session of each agent you use picks up AGENTS.md.
+  the permission policy. Claude Code is the only agent in use (2026-11-28) and loads AGENTS.md directly
+  (no CLAUDE.md needed). Add an adapter when another agent is used.
 - ✅ Scaffold Astro + EmDash (start from EmDash's blog template structure, not its styles), Cloudflare adapter,
   D1/R2 bindings. The template ships its own AGENTS.md: merge anything useful into ours, never replace it.
   Decided 2026-11-24: emdash 1.6.0 (fixes redirects for paths with file extensions, D1 search, Workers
