@@ -1,6 +1,7 @@
 # ADR 0001: EmDash 1.6 comments, bylines and search
 
-- **Status:** proposed (2026-11-28). The findings are settled; two decisions need the developer (see "Decisions needed").
+- **Status:** accepted (2026-11-28). Decision 1: option A (EmDash's `<CommentForm>`). Decision 2: option (a)
+  (EmDash Exporter on the old site during migration).
 - **Context:** M0 spike in docs/plan.md. Read against the installed source (`node_modules/emdash/src`, emdash 1.6.0)
   and EmDash's vendored skills. Re-check the cited files when upgrading EmDash.
 
@@ -41,7 +42,7 @@
   one `getEmDashCollection("posts", { where: … })` lookup for the page's ids, not one query per result.
   Confirm in M3 that `where` can filter by a list of ids; if not, raise it.
 
-## Decisions needed
+## Decisions (taken 2026-11-28)
 
 ### 1. The comment form needs JavaScript (conflicts with AGENTS.md "Comments")
 
@@ -53,7 +54,7 @@ system, which AGENTS.md forbids).
 In practice Turnstile already needs JS, and it will be on in production, so readers without JS can't comment
 either way.
 
-- **Option A (recommended): use `<CommentForm>` with Turnstile, and own the no-JS case.** Hide the form until
+- **Option A (chosen): use `<CommentForm>` with Turnstile, and own the no-JS case.** Hide the form until
   JS runs and show a `<noscript>` note ("Comments need JavaScript"), so a no-JS submit can never put an email
   in a URL. Labels come from `src/strings.ts` via its `labels` prop. AGENTS.md "Comments"/"Forms" gets an
   exception like the Turnstile one. File an upstream issue asking for `method="post"` + a form-encoded mode.
@@ -63,7 +64,7 @@ either way.
 
 ### 2. D2 historical comments: (a) is possible, but needs a plugin on the old WordPress site
 
-- **Option (a) (recommended):** install the EmDash Exporter plugin on thepostcalvin.com for the migration window
+- **Option (a) (chosen):** install the EmDash Exporter plugin on thepostcalvin.com for the migration window
   only. `tools/migrate` `load` calls the import route's `comments` phase with its own id map, so comments keep
   name, date, status and threading, then the plugin is removed. Emails are stored (needed by the admin) and never
   rendered. Threads deeper than one level are flattened onto their top-level comment (chronological), matching
