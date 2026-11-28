@@ -8,6 +8,7 @@ import { createPublicPageContext } from "emdash/page";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import { getFooterContent } from "../lib/content/footer";
 import { getNavigation } from "../lib/content/navigation";
 import { getSiteIdentity } from "../lib/content/site";
 import { documentTitle } from "../lib/content/site-identity";
@@ -29,10 +30,15 @@ interface Props {
 }
 
 const { title, description, path, article, noindex } = Astro.props;
-const [{ identity, cacheHint }, primaryNav] = await Promise.all([getSiteIdentity(), getNavigation("primary")]);
+const [{ identity, cacheHint }, primaryNav, footer] = await Promise.all([
+  getSiteIdentity(),
+  getNavigation("primary"),
+  getFooterContent(),
+]);
 if (Astro.cache.enabled) {
   Astro.cache.set(cacheHint);
   Astro.cache.set(primaryNav.cacheHint);
+  for (const hint of footer.cacheHints) Astro.cache.set(hint);
 }
 const fullTitle = documentTitle(title, identity.title);
 const page = createPublicPageContext(
@@ -70,7 +76,7 @@ const page = createPublicPageContext(
     <main id="content" class="w-full grow">
       <slot />
     </main>
-    <SiteFooter siteTitle={identity.title} />
+    <SiteFooter siteTitle={identity.title} content={footer} />
     <EmDashBodyEnd page={page} />
   </body>
 </html>

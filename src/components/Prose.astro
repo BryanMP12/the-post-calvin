@@ -12,13 +12,15 @@ import SectionBreak from "./prose/SectionBreak.astro";
 
 interface Props {
   readonly value: readonly PortableTextBlock[] | null | undefined;
+  /** "reading" for essays and pages; "plain" for short text set inside other UI (e.g. the footer note). */
+  readonly variant?: "reading" | "plain";
   readonly class?: string;
 }
 
-const { value, class: className } = Astro.props;
+const { value, variant = "reading", class: className } = Astro.props;
 const components = { block: ProseBlock, type: { pullquote: Pullquote, break: SectionBreak } };
 ---
 
-<div class:list={["prose prose-essay max-w-none", className]}>
+<div class:list={[variant === "reading" ? "prose prose-essay max-w-none" : "prose-plain", className]}>
   <PortableText value={value === null || value === undefined ? [] : [...value]} components={components} />
 </div>

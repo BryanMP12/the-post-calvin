@@ -40,6 +40,11 @@
   "triggers": {
     "crons": ["* * * * *"],
   },
+  "vars": {
+    // The footer's Mailchimp subscribe form action (https://….list-manage.com/subscribe/post?u=…&id=…).
+    // Public (it's in Mailchimp's embed code). Empty = the form is hidden (local dev, e2e).
+    "MAILCHIMP_FORM_ACTION": "",
+  },
   "env": {
     // The editors' unlisted preview (docs/runbooks/staging.md). Deployed by `pnpm deploy:staging` (humans only)
     // as its own Worker, the-post-calvin-staging, with its own database, media and sessions. Bindings don't
@@ -53,6 +58,8 @@
       "vars": {
         // EmDash's canonical origin (passkeys, CSRF, setup, sitemap, JSON-LD). Read at runtime.
         "EMDASH_SITE_URL": "https://thepostcalvin.bryanmp.dev",
+        // Fill in from Mailchimp (see the top-level comment); empty hides the subscribe form.
+        "MAILCHIMP_FORM_ACTION": "",
       },
       "d1_databases": [
         {

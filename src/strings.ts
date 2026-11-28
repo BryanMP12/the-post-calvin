@@ -13,6 +13,17 @@ export const strings = {
     /** Alt text of the footer logo (it links to calvin.edu). */
     calvinLogoAlt: "Calvin University",
   },
+  footer: {
+    subscribeHeading: "New essays by email",
+    subscribeText: "Get each new essay in your inbox.",
+    emailLabel: "Email address",
+    emailPlaceholder: "you@example.com",
+    subscribe: "Subscribe",
+    booksHeading: "The books",
+    allBooks: "All books →",
+    /** Accessible name of the footer's links */
+    linksLabel: "Footer",
+  },
   byline: {
     /** "by Ada Vander Berg · Nov 28, 2026" */
     by: "by",
