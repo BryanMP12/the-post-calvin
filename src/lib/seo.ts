@@ -27,6 +27,8 @@ export interface PageSeoInput {
   /** The page's site path (from src/lib/url.ts); the canonical URL. */
   readonly path: string;
   readonly article?: ArticleSeo | undefined;
+  /** Ask search engines not to index the page (404s, search results). */
+  readonly noindex?: boolean | undefined;
 }
 
 /**
@@ -46,6 +48,7 @@ export function pageContextInput(input: PageSeoInput): CreatePublicPageContextIn
     description: input.description ?? input.siteTagline,
     canonical: absoluteUrl(input.path, input.url),
     siteName: input.siteTitle,
+    ...(input.noindex === true ? { seo: { robots: "noindex" } } : {}),
   };
   const { article } = input;
   if (article === undefined) {

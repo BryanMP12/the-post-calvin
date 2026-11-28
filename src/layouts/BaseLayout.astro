@@ -24,9 +24,11 @@ interface Props {
   readonly path: string;
   /** For essays and other content entries: article tags and JSON-LD. */
   readonly article?: ArticleSeo;
+  /** Keep the page out of search engines (404, search results). */
+  readonly noindex?: boolean;
 }
 
-const { title, description, path, article } = Astro.props;
+const { title, description, path, article, noindex } = Astro.props;
 const [{ identity, cacheHint }, primaryNav] = await Promise.all([getSiteIdentity(), getNavigation("primary")]);
 if (Astro.cache.enabled) {
   Astro.cache.set(cacheHint);
@@ -42,6 +44,7 @@ const page = createPublicPageContext(
     description,
     path,
     article,
+    noindex,
   }),
 );
 ---
