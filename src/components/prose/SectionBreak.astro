@@ -1,0 +1,19 @@
+---
+/**
+ * Portable Text `break` block: a short centered gold rule between sections, as in the design.
+ * The "space" style is just extra space.
+ */
+interface Props {
+  readonly node: { readonly style?: "line" | "dots" | "space" };
+}
+
+const { node } = Astro.props;
+---
+
+{
+  node.style === "space" ? (
+    <div aria-hidden="true" class="section-space" />
+  ) : (
+    <hr class="section-break mx-auto w-16 border-0 border-t-3 border-brand-gold" />
+  )
+}

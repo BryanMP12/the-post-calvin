@@ -11,7 +11,7 @@ import SiteHeader from "../components/SiteHeader.astro";
 import { getNavigation } from "../lib/content/navigation";
 import { getSiteIdentity } from "../lib/content/site";
 import { documentTitle } from "../lib/content/site-identity";
-import { absoluteUrl } from "../lib/url";
+import { pageContextInput, type ArticleSeo } from "../lib/seo";
 import { strings } from "../strings";
 import "../styles/global.css";
 
@@ -22,27 +22,28 @@ interface Props {
   readonly description?: string | null;
   /** The page's site path, from src/lib/url.ts. */
   readonly path: string;
+  /** For essays and other content entries: article tags and JSON-LD. */
+  readonly article?: ArticleSeo;
 }
 
-const { title, description, path } = Astro.props;
+const { title, description, path, article } = Astro.props;
 const [{ identity, cacheHint }, primaryNav] = await Promise.all([getSiteIdentity(), getNavigation("primary")]);
 if (Astro.cache.enabled) {
   Astro.cache.set(cacheHint);
   Astro.cache.set(primaryNav.cacheHint);
 }
 const fullTitle = documentTitle(title, identity.title);
-const page = createPublicPageContext({
-  // The URL form, not { Astro }: EmDash's Astro form types currentLocale in a way strict optional
-  // types reject, and this site has no locales.
-  url: Astro.url,
-  kind: "custom",
-  pageType: "website",
-  title: fullTitle,
-  pageTitle: title ?? identity.title,
-  description: description ?? identity.tagline,
-  canonical: absoluteUrl(path, Astro.url),
-  siteName: identity.title,
-});
+const page = createPublicPageContext(
+  pageContextInput({
+    url: Astro.url,
+    siteTitle: identity.title,
+    siteTagline: identity.tagline,
+    title,
+    description,
+    path,
+    article,
+  }),
+);
 ---
 
 <!doctype html>

@@ -1,0 +1,18 @@
+---
+/**
+ * Portable Text `pullquote` block (EmDash's type, also produced by WordPress imports): large italic maroon,
+ * centered, as in the design. A citation, if any, sits under it in small sans.
+ */
+interface Props {
+  readonly node: { readonly text: string; readonly citation?: string };
+}
+
+const { node } = Astro.props;
+---
+
+<figure class="pullquote text-center">
+  <blockquote class="font-serif text-section text-brand-maroon italic">“{node.text}”</blockquote>
+  {node.citation !== undefined && node.citation !== "" && (
+    <figcaption class="mt-3 font-sans text-small text-muted">— {node.citation}</figcaption>
+  )}
+</figure>

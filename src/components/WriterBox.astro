@@ -1,0 +1,40 @@
+---
+/** "About the writer": each writer's photo, name, bio and a link to all their essays. */
+import type { WriterBio } from "../lib/content/essay";
+import { strings } from "../strings";
+import Image from "./Image.astro";
+
+interface Props {
+  readonly writers: readonly WriterBio[];
+}
+
+const { writers } = Astro.props;
+---
+
+{
+  writers.length > 0 && (
+    <aside
+      aria-label={writers.length > 1 ? strings.essay.aboutWriters : strings.essay.aboutWriter}
+      class="mt-12 divide-y divide-rule border-y border-rule"
+    >
+      {writers.map((writer) => (
+        <div class="flex items-start gap-4.5 py-6">
+          <div aria-hidden="true" class="size-16 shrink-0 overflow-hidden rounded-full bg-placeholder">
+            <Image image={writer.photo} alt="" width={64} height={64} sizes="64px" class="size-full object-cover" />
+          </div>
+          <div>
+            <p class="text-base font-semibold">
+              <a href={writer.href} class="text-ink no-underline hover:text-brand-red">
+                {writer.name}
+              </a>
+            </p>
+            {writer.bio !== null && <p class="mt-1.5 font-serif text-bio text-ink-soft">{writer.bio}</p>}
+            <a href={writer.href} class="mt-2 inline-block text-small font-medium no-underline">
+              {strings.essay.allEssaysByWriter}
+            </a>
+          </div>
+        </div>
+      ))}
+    </aside>
+  )
+}

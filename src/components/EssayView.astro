@@ -1,0 +1,37 @@
+---
+/** An essay: title, writers and date, featured image, body, writer box, newer/older links. */
+import type { AdjacentEssays, Essay } from "../lib/content/essay";
+import BylineMeta from "./BylineMeta.astro";
+import EssayNav from "./EssayNav.astro";
+import FeaturedImage from "./FeaturedImage.astro";
+import Prose from "./Prose.astro";
+import WriterBox from "./WriterBox.astro";
+
+interface Props {
+  readonly essay: Essay;
+  readonly adjacent: AdjacentEssays;
+  readonly timeZone: string | undefined;
+}
+
+const { essay, adjacent, timeZone } = Astro.props;
+---
+
+<div class="mx-auto max-w-content px-5 pt-16 sm:px-6">
+  <article>
+    <header>
+      <h1 class="font-serif text-title-compact font-semibold tracking-display text-ink sm:text-title">
+        {essay.title}
+      </h1>
+      <BylineMeta
+        bylines={essay.writers}
+        publishedAt={essay.publishedAt}
+        timeZone={timeZone}
+        class="mt-4 text-ui"
+      />
+    </header>
+    {essay.image !== null && <FeaturedImage image={essay.image} />}
+    <Prose value={essay.content} class="mt-10" />
+    <WriterBox writers={essay.writers} />
+  </article>
+  <EssayNav newer={adjacent.newer} older={adjacent.older} />
+</div>

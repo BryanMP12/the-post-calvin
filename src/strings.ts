@@ -27,6 +27,16 @@ export const strings = {
   home: {
     latestEssays: "Latest essays",
   },
+  essay: {
+    /** Accessible name of the writer box under an essay */
+    aboutWriter: "About the writer",
+    aboutWriters: "About the writers",
+    allEssaysByWriter: "All essays by this writer →",
+    /** Accessible name of the newer/older essay links */
+    moreEssays: "More essays",
+    newer: "← Newer",
+    older: "Older →",
+  },
   pagination: {
     label: "Pagination",
     newer: "← Newer essays",
