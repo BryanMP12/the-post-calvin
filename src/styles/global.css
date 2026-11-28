@@ -1,0 +1,121 @@
+/*
+ * Tailwind entry and design tokens (the committed source of the design; values from the approved
+ * mockup's tokens). Imported once, in BaseLayout. Scans only src/.
+ * Text colors are checked for contrast by tests/unit/design-tokens.test.ts.
+ */
+@import "tailwindcss" source("..");
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* Only our tokens exist: Tailwind's defaults are cleared. Spacing keeps Tailwind's 4px scale. */
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --container-*: initial;
+
+  /* Color */
+  --color-brand-red: #c10230; /* links, buttons, header rule, section rules */
+  --color-brand-maroon: #8a2432; /* wordmark, kickers, footer background, pull quotes */
+  --color-brand-gold: #f2cd00; /* only on maroon; essay section divider */
+  --color-white: #ffffff; /* page background */
+  --color-ink: #231d1e; /* headings and body text */
+  --color-ink-soft: #3b3335; /* excerpts, lead paragraphs */
+  --color-muted: #5c5456; /* dates, meta, captions */
+  --color-border: #8f8587; /* input borders */
+  --color-rule: #e4dfe0; /* list dividers */
+  --color-tint: #f7f4f4; /* tinted panels */
+  --color-placeholder: #f1edee; /* image placeholders */
+  --color-on-gold: #3d0f16; /* text on gold buttons */
+  --color-highlight: #fbeea0; /* search-match <mark> */
+
+  /* Type: serif for reading, sans for UI. The --ff-* variables come from Astro's Fonts API. */
+  --font-serif: var(--ff-newsreader), Georgia, serif;
+  --font-sans: var(--ff-inter), system-ui, sans-serif;
+
+  /* Sizes in rem (16px base) so readers' browser text size still applies. */
+  --text-kicker: 0.8125rem; /* 13: kickers, small meta */
+  --text-small: 0.875rem; /* 14: captions, labels */
+  --text-ui: 0.9375rem; /* 15: nav, meta, buttons */
+  --text-base: 1rem; /* 16: inputs */
+  --text-excerpt: 1.125rem; /* 18 */
+  --text-excerpt--line-height: 1.55;
+  --text-body: 1.3125rem; /* 21: essay body */
+  --text-body--line-height: 1.65;
+  --text-card: 1.5625rem; /* 25: card titles */
+  --text-card--line-height: 1.25;
+  --text-wordmark: 1.625rem; /* 26 */
+  --text-section: 1.75rem; /* 28: in-essay h2, pull quote */
+  --text-section--line-height: 1.25;
+  --text-home: 2.125rem; /* 34: home h1 */
+  --text-home--line-height: 1.25;
+  --text-title: 2.875rem; /* 46: essay and page titles */
+  --text-title--line-height: 1.12;
+
+  --tracking-kicker: 0.08em; /* uppercase kickers */
+  --tracking-display: -0.01em; /* wordmark and large titles */
+
+  /* Layout widths (max-w-*) */
+  --container-content: 720px; /* home, essay, lists */
+  --container-wide: 860px; /* Books, Resources */
+  --container-page: 1040px; /* header, footer */
+
+  /* Radii */
+  --radius-cover: 2px; /* book covers */
+  --radius-image: 4px;
+  --radius-ui: 6px; /* inputs, buttons, panels */
+}
+
+@layer base {
+  :root {
+    /* Focus ring color per surface: red on white, gold on the maroon footer. */
+    --focus-ring: var(--color-brand-red);
+  }
+
+  html {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  a {
+    color: var(--color-brand-red);
+  }
+
+  a:hover {
+    color: var(--color-brand-maroon);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  mark {
+    background-color: var(--color-highlight);
+    color: inherit;
+  }
+}
+
+/* The maroon footer surface: white links that turn gold, and a gold focus ring for contrast. */
+@utility surface-footer {
+  --focus-ring: var(--color-brand-gold);
+  background-color: var(--color-brand-maroon);
+  color: var(--color-white);
+
+  & a {
+    color: var(--color-white);
+  }
+
+  & a:hover {
+    color: var(--color-brand-gold);
+  }
+}
+
+/* The footer's grain texture, tiled at 240px over maroon. */
+@utility bg-grain {
+  background-image: url("../assets/grain.svg");
+  background-size: 240px 240px;
+  background-repeat: repeat;
+}

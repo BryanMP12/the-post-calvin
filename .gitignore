@@ -34,3 +34,7 @@ coverage/
 
 # per-user agent settings
 .claude/settings.local.json
+
+# design exports: local reference only. The committed design source is the @theme tokens in
+# src/styles/global.css and the components built from them.
+docs/design/

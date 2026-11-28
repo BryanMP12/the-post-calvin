@@ -1,0 +1,43 @@
+---
+/**
+ * Site header: wordmark (the site title from EmDash settings) and the "primary" menu, which editors manage
+ * under Menus in the admin. 4px red rule underneath.
+ */
+import type { NavLink } from "../lib/content/navigation";
+import { sitePath } from "../lib/url";
+import { strings } from "../strings";
+
+interface Props {
+  readonly siteTitle: string;
+  readonly links: readonly NavLink[];
+}
+
+const { siteTitle, links } = Astro.props;
+---
+
+<header class="border-b-4 border-brand-red bg-white">
+  <div
+    class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-7 gap-y-3 px-5 py-4 sm:px-6"
+  >
+    <a
+      href={sitePath()}
+      class="font-serif text-wordmark leading-tight font-semibold tracking-display whitespace-nowrap text-brand-maroon no-underline hover:text-brand-maroon"
+      >{siteTitle}</a
+    >
+    {
+      links.length > 0 && (
+        <nav aria-label={strings.layout.mainNav}>
+          <ul class="m-0 flex list-none flex-wrap gap-x-7 gap-y-2 p-0 text-ui font-medium">
+            {links.map((link) => (
+              <li>
+                <a href={link.href} class="text-ink no-underline hover:text-brand-red">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+</header>

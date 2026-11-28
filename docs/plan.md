@@ -61,18 +61,22 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
   Result: docs/adr/0001-emdash-comments-bylines-search.md (accepted 2026-11-28): use EmDash's `<CommentForm>`
   (needs JS, like Turnstile); D2 (a) via EmDash's WordPress-plugin comment import.
 
-### M1 — Redesign ⬜ (can run in parallel with M0)
+### M1 — Redesign 🟡
 
 - Brief with editors: audience (alumni + current students + book readers), tone, what to keep (name,
   Calvin connection, the books), what's wrong today.
 - Content inventory of page types: home, post, author, category/tag archive, archives index, search,
   page (About/Resources), books, 404.
-- 2–3 visual directions (type pairing, color, layout of home + post) → editors pick one → full mockup of
-  every page type at mobile and desktop, including comments, search results and empty states.
-- Output in `docs/design/`: mockup, tokens (colors, type scale, spacing, radii), rationale.
-  Reading quality is the priority: measure, line height, image treatment, pull quotes, dark mode (D6).
-- Tailwind v4 + `src/styles/global.css` `@theme` tokens, and `tests/unit/design-tokens.test.ts` (text colors
-  pass 4.5:1 contrast against their backgrounds). Moved here from M0.
+- ✅ Mockups (2026-11-28, made by the developer): home (desktop + phone), essay, writer, category, search
+  results, no results, books, resources, 404, plus tokens. Kept locally in `docs/design/` (gitignored).
+  Not drawn yet: tag and archives-index pages, the comment form's pending/error states. The mockup's comment
+  form is a plain POST form; per ADR 0001 it will be EmDash's `<CommentForm>` styled to match.
+- Editors review the design on staging once M2's pages exist.
+- Reading quality is the priority: measure, line height, image treatment, pull quotes. No dark mode (D6).
+- ✅ Design system: Tailwind v4 + `src/styles/global.css` `@theme` tokens (defaults cleared), Newsreader + Inter
+  via the Fonts API, `tests/unit/design-tokens.test.ts` (every text/background pair the design uses passes AA),
+  and the page shell (header with the editors' "primary" menu, maroon footer with the Calvin logo).
+  The footer's subscribe form, book list and links come with the M2 content model (they're CMS content).
 
 ### M2 — Content model + core pages ⬜
 

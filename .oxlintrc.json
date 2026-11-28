@@ -24,6 +24,7 @@
     "no-unused-expressions": "error",
     "no-unused-vars": "error",
     "no-useless-constructor": "error",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
 
     "typescript/adjacent-overload-signatures": "error",
     "typescript/array-type": "error",

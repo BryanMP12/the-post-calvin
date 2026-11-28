@@ -3,11 +3,17 @@
  * The page shell. Title, description, canonical and Open Graph tags are rendered by EmDash's
  * <EmDashHead> from the page context, which also lets EmDash plugins contribute head/body content.
  */
+import { Font } from "astro:assets";
 import { createPublicPageContext } from "emdash/page";
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { getNavigation } from "../lib/content/navigation";
 import { getSiteIdentity } from "../lib/content/site";
 import { documentTitle } from "../lib/content/site-identity";
 import { absoluteUrl } from "../lib/url";
+import { strings } from "../strings";
+import "../styles/global.css";
 
 interface Props {
   /** Page title; omit on the home page. */
@@ -19,9 +25,10 @@ interface Props {
 }
 
 const { title, description, path } = Astro.props;
-const { identity, cacheHint } = await getSiteIdentity();
+const [{ identity, cacheHint }, primaryNav] = await Promise.all([getSiteIdentity(), getNavigation("primary")]);
 if (Astro.cache.enabled) {
   Astro.cache.set(cacheHint);
+  Astro.cache.set(primaryNav.cacheHint);
 }
 const fullTitle = documentTitle(title, identity.title);
 const page = createPublicPageContext({
@@ -44,11 +51,22 @@ const page = createPublicPageContext({
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    <Font cssVariable="--ff-newsreader" preload />
+    <Font cssVariable="--ff-inter" preload />
     <EmDashHead page={page} />
   </head>
-  <body>
+  <body class="flex min-h-screen flex-col">
     <EmDashBodyStart page={page} />
-    <slot />
+    <a
+      href="#content"
+      class="sr-only rounded-ui bg-white px-4 py-3 text-ui font-semibold focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+      >{strings.layout.skipToContent}</a
+    >
+    <SiteHeader siteTitle={identity.title} links={primaryNav.links} />
+    <main id="content" class="w-full grow">
+      <slot />
+    </main>
+    <SiteFooter siteTitle={identity.title} />
     <EmDashBodyEnd page={page} />
   </body>
 </html>

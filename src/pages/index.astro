@@ -1,6 +1,6 @@
 ---
-// Placeholder home page for the M0 scaffold: proves Astro, EmDash and the Workers runtime work
-// together. The real home page (latest and featured posts) comes in M2.
+// Placeholder home page for the M0 scaffold, now in the design's type: proves Astro, EmDash, the design
+// tokens and the Workers runtime work together. The real home page (latest essays, search) comes in M2.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getSiteIdentity } from "../lib/content/site";
 import { sitePath } from "../lib/url";
@@ -9,8 +9,8 @@ const { identity } = await getSiteIdentity();
 ---
 
 <BaseLayout path={sitePath()}>
-  <main>
-    <h1>{identity.title}</h1>
-    {identity.tagline !== null && <p>{identity.tagline}</p>}
-  </main>
+  <div class="mx-auto max-w-content px-5 pt-16 sm:px-6">
+    <h1 class="font-serif text-home font-normal tracking-display">{identity.title}</h1>
+    {identity.tagline !== null && <p class="mt-4 font-serif text-excerpt text-ink-soft">{identity.tagline}</p>}
+  </div>
 </BaseLayout>
