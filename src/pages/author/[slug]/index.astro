@@ -1,9 +1,11 @@
 ---
 // A writer's page: /author/{slug}/ (WordPress author URLs; the slug is the byline's).
 import WriterView from "../../../components/WriterView.astro";
+import { feedPath } from "../../../lib/content/feed";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getSiteIdentity } from "../../../lib/content/site";
 import { getWriterPage, writerArchiveBase, writerPath } from "../../../lib/content/writers";
+import { strings } from "../../../strings";
 import { pageLinks } from "../../../lib/pagination";
 
 const slug = Astro.params["slug"] ?? "";
@@ -14,7 +16,7 @@ if (result.kind === "not-found") return new Response(null, { status: 404 });
 if (Astro.cache.enabled) Astro.cache.set(result.cacheHint);
 ---
 
-<BaseLayout path={writerPath(slug)} title={result.writer.name} description={result.writer.bio}>
+<BaseLayout feed={{ title: strings.feed.channelTitle(result.writer.name, identity.title), path: feedPath({ kind: "writer", slug }) }} path={writerPath(slug)} title={result.writer.name} description={result.writer.bio}>
   <WriterView
     writer={result.writer}
     cards={result.cards}

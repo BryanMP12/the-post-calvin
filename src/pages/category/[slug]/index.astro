@@ -1,9 +1,11 @@
 ---
 // A category page: /category/{slug}/ (WordPress category URLs).
 import CategoryView from "../../../components/CategoryView.astro";
+import { feedPath } from "../../../lib/content/feed";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { categoryArchiveBase, categoryPath, getCategoryPage } from "../../../lib/content/categories";
 import { getSiteIdentity } from "../../../lib/content/site";
+import { strings } from "../../../strings";
 import { pageLinks } from "../../../lib/pagination";
 
 const slug = Astro.params["slug"] ?? "";
@@ -14,7 +16,7 @@ if (result.kind === "not-found") return new Response(null, { status: 404 });
 if (Astro.cache.enabled) Astro.cache.set(result.cacheHint);
 ---
 
-<BaseLayout path={categoryPath(slug)} title={result.category.name} description={result.category.description}>
+<BaseLayout feed={{ title: strings.feed.channelTitle(result.category.name, identity.title), path: feedPath({ kind: "category", slug }) }} path={categoryPath(slug)} title={result.category.name} description={result.category.description}>
   <CategoryView
     category={result.category}
     cards={result.cards}

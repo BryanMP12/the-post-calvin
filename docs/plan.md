@@ -99,7 +99,9 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
   ✅ Journal notes `/{slug}/` (no mockup: kicker, name, tagline, facts, website, Calvin notes, back link).
   ✅ 404 page (search, home link, latest 3 essays; noindex; shown for every route's 404).
   ✅ Footer (Mailchimp subscribe form via `MAILCHIMP_FORM_ACTION`, books, footer text widget, footer menu).
-  Still to do in M2: RSS `/feed/`,
+  ✅ RSS: `/feed/`, `/category/{slug}/feed/`, `/author/{slug}/feed/` (latest 10, full content via
+  `@portabletext/to-html`, writers as dc:creator, categories and tags). The comments feed comes with M4.
+  Still to do in M2:
   sitemap/robots, the axe accessibility e2e, image width caps, the archives-by-year page.
 - `<Prose>` + custom blocks needed by migrated content (image with caption, pull quote, embed, divider).
 - SEO: meta, canonical, OG, Article JSON-LD, sitemap, robots, `/feed/` RSS.
