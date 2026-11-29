@@ -50,6 +50,10 @@ Run from the repo root. In a Claude Code session, prefix each command with `!` s
    moderate comments and edit menus, categories, tags and media; site settings, comment settings, users and
    redirects stay with Admin.
 
+7. **Subscribe form** (optional): put the Mailchimp embedded form's action URL (Mailchimp → Audience → Signup
+   forms → Embedded form; `https://….list-manage.com/subscribe/post?u=…&id=…`) in `env.staging.vars`
+   `MAILCHIMP_FORM_ACTION` in `wrangler.jsonc` (on a branch), then redeploy. Empty hides the form.
+
 ## Redeploying
 
 ```sh

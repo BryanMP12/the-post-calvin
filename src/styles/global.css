@@ -265,3 +265,15 @@
     font-size: var(--text-card);
   }
 }
+
+/* Short rich text set inside other UI (<Prose variant="plain">): inherits the surrounding type. */
+.prose-plain {
+  & :where(p + p) {
+    margin-top: 0.5em;
+  }
+
+  & :where(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}

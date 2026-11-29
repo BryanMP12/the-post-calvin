@@ -242,7 +242,8 @@ Existing links from social media, Calvin pages and search engines must keep work
   `comment:afterCreate`. Local dev and e2e simulate sending.
 - EmDash's own sign-in emails use its `cloudflareEmail()` plugin on a separate `EMAIL` binding. Never send site mail through it.
 - **No email to readers or commenters** (no reply notifications, no newsletter). The newsletter stays on the
-  external Mailchimp list, linked from a CMS-editable menu/setting. Changing that needs approval.
+  external Mailchimp list: the footer's subscribe form posts straight to Mailchimp (`MAILCHIMP_FORM_ACTION`, a
+  public Worker variable; empty hides the form). Changing that needs approval.
 
 ## Content & CMS rules
 

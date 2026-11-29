@@ -106,8 +106,9 @@ fields): **Class year** (`class_year`, text, optional; EmDash byline fields can'
 ## Settings and configuration
 
 - Site **title** (wordmark), **tagline** (the home page headline), **posts per page** (list pagination).
-- Mailchimp subscribe form address: `MAILCHIMP_FORM_ACTION` (a Worker variable, not CMS content; added with
-  the footer).
+- Mailchimp subscribe form address: `MAILCHIMP_FORM_ACTION`, a Worker variable in `wrangler.jsonc` (not CMS
+  content). Public (it's in Mailchimp's embed code); empty hides the footer's subscribe form. Only an https
+  `*.list-manage.com/subscribe/post?u=…&id=…` address is used (`src/lib/subscribe.ts`).
 
 ## URL rules
 
