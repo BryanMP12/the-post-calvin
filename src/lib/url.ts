@@ -17,3 +17,10 @@ export function sitePath(...segments: readonly string[]): string {
 export function absoluteUrl(path: string, origin: URL | string): string {
   return new URL(path, origin).href;
 }
+
+/** Whether a CMS-entered link is a web URL (http/https), so no `javascript:` or other scheme gets rendered. */
+export function isWebUrl(value: string): boolean {
+  if (!URL.canParse(value)) return false;
+  const { protocol } = new URL(value);
+  return protocol === "http:" || protocol === "https:";
+}

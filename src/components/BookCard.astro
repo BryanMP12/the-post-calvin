@@ -1,0 +1,70 @@
+---
+/** A book on the Books page: cover beside years, title, description, credits, prices, stores, writers. */
+import type { Book } from "../lib/content/books";
+import { strings } from "../strings";
+import ButtonLink from "./ButtonLink.astro";
+import Image from "./Image.astro";
+
+interface Props {
+  readonly book: Book;
+}
+
+const { book } = Astro.props;
+---
+
+<article id={book.slug} class="flex scroll-mt-6 flex-wrap gap-10 border-t border-rule py-10">
+  <div class="h-82.5 w-55 shrink-0 overflow-hidden rounded-book bg-placeholder">
+    <Image
+      image={book.cover}
+      alt={book.coverAlt}
+      width={220}
+      height={330}
+      sizes="220px"
+      class="size-full object-cover"
+    />
+  </div>
+  <div class="min-w-0 grow basis-105">
+    {
+      book.years !== null && (
+        <p class="text-kicker font-semibold tracking-kicker text-brand-maroon uppercase">{book.years}</p>
+      )
+    }
+    <h2 class="mt-1.5 font-serif text-home font-semibold text-ink">{book.title}</h2>
+    {book.description !== null && <p class="mt-4 font-serif text-teaser text-ink">{book.description}</p>}
+    {book.credits !== null && <p class="mt-3.5 text-ui text-muted">{book.credits}</p>}
+    {
+      book.editions.length > 0 && (
+        <p class="mt-5 text-ui">
+          {book.editions.map((edition, i) => (
+            <>
+              {i > 0 && " · "}
+              <strong>{edition.format}</strong>
+              {edition.price !== null && ` ${edition.price}`}
+            </>
+          ))}
+        </p>
+      )
+    }
+    {
+      book.retailers.length > 0 && (
+        <ul aria-label={strings.books.whereToBuy(book.shortTitle)} class="mt-4 flex flex-wrap gap-2.5">
+          {book.retailers.map((retailer, i) => (
+            <li>
+              <ButtonLink href={retailer.url} variant={i === 0 ? "primary" : "secondary"}>
+                {retailer.name}
+              </ButtonLink>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      book.contributors !== null && (
+        <details class="mt-5 text-ui">
+          <summary class="cursor-pointer font-semibold text-brand-maroon">{strings.books.allWriters}</summary>
+          <p class="mt-2.5 leading-relaxed whitespace-pre-line text-ink-soft">{book.contributors}</p>
+        </details>
+      )
+    }
+  </div>
+</article>

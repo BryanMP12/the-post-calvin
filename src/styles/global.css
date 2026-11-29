@@ -42,7 +42,8 @@
   --text-bio: 1.0625rem; /* 17: writer bios */
   --text-bio--line-height: 1.5;
   --text-excerpt: 1.125rem; /* 18 */
-  --text-teaser: 1.1875rem; /* 19: newer/older essay titles */
+  --text-teaser: 1.1875rem; /* 19: newer/older essay titles, book descriptions */
+  --text-teaser--line-height: 1.6;
   --text-excerpt--line-height: 1.55;
   --text-lead: 1.3125rem; /* 21: lead paragraphs (writer bio, page intros) */
   --text-lead--line-height: 1.55;
@@ -72,6 +73,7 @@
 
   /* Radii */
   --radius-cover: 2px; /* book covers */
+  --radius-book: 3px; /* book covers on the Books page */
   --radius-image: 4px;
   --radius-ui: 6px; /* inputs, buttons, panels */
 }
