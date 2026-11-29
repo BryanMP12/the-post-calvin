@@ -26,6 +26,8 @@ export function archivePagePath(base: readonly string[], page: number): string {
 
 export interface PageLinks {
   readonly page: number;
+  /** Total pages, when the archive knows its size (categories do; EmDash gives no count for others). */
+  readonly totalPages: number | null;
   /** Link to the newer page (lower number), if any. */
   readonly newer: string | null;
   /** Link to the older page (higher number), if any. */
@@ -33,9 +35,15 @@ export interface PageLinks {
 }
 
 /** Newer/older links for a newest-first archive page. */
-export function pageLinks(base: readonly string[], page: number, hasMore: boolean): PageLinks {
+export function pageLinks(
+  base: readonly string[],
+  page: number,
+  hasMore: boolean,
+  totalPages: number | null = null,
+): PageLinks {
   return {
     page,
+    totalPages,
     newer: page > 1 ? archivePagePath(base, page - 1) : null,
     older: hasMore ? archivePagePath(base, page + 1) : null,
   };

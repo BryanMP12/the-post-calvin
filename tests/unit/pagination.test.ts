@@ -26,9 +26,13 @@ describe("archivePagePath", () => {
 
 describe("pageLinks", () => {
   it("links newer and older pages when they exist", () => {
-    expect(pageLinks([], 1, true)).toEqual({ page: 1, newer: null, older: "/page/2/" });
-    expect(pageLinks([], 2, true)).toEqual({ page: 2, newer: "/", older: "/page/3/" });
-    expect(pageLinks([], 3, false)).toEqual({ page: 3, newer: "/page/2/", older: null });
+    expect(pageLinks([], 1, true)).toEqual({ page: 1, totalPages: null, newer: null, older: "/page/2/" });
+    expect(pageLinks([], 2, true)).toEqual({ page: 2, totalPages: null, newer: "/", older: "/page/3/" });
+    expect(pageLinks([], 3, false)).toEqual({ page: 3, totalPages: null, newer: "/page/2/", older: null });
+  });
+
+  it("carries the total when the archive knows it", () => {
+    expect(pageLinks(["category", "x"], 1, true, 4).totalPages).toBe(4);
   });
 });
 
