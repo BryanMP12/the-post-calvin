@@ -37,6 +37,14 @@ export const strings = {
     newer: "← Newer",
     older: "Older →",
   },
+  writer: {
+    /** Kicker above a writer's name: "Writer" or "Writer · Class of 2015" */
+    kicker: (classYear: number | null): string =>
+      classYear === null ? "Writer" : `Writer · Class of ${String(classYear)}`,
+    photoAlt: (name: string): string => `Photo of ${name}`,
+    essaysBy: (name: string): string => `Essays by ${name}`,
+    noEssays: "No essays published yet.",
+  },
   pagination: {
     label: "Pagination",
     newer: "← Newer essays",

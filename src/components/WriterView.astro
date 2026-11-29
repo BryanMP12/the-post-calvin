@@ -1,0 +1,71 @@
+---
+/** A writer's page: photo, class year, name, bio, website, then their essays (newest first) and pagination. */
+import type { PostCard } from "../lib/content/posts";
+import type { WriterProfile } from "../lib/content/writers";
+import { displayWebsite, writerPhotoAlt } from "../lib/content/writers";
+import type { PageLinks } from "../lib/pagination";
+import { strings } from "../strings";
+import Image from "./Image.astro";
+import Pagination from "./Pagination.astro";
+import PostList from "./PostList.astro";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props {
+  readonly writer: WriterProfile;
+  readonly cards: readonly PostCard[];
+  readonly links: PageLinks;
+  readonly timeZone: string | undefined;
+}
+
+const { writer, cards, links, timeZone } = Astro.props;
+const website = displayWebsite(writer.website);
+---
+
+<div class="mx-auto max-w-content px-5 pt-14 sm:px-6">
+  <header class="flex flex-wrap items-center gap-7">
+    {
+      writer.photo !== null && (
+        <div class="size-32 shrink-0 overflow-hidden rounded-full bg-placeholder">
+          <Image
+            image={writer.photo}
+            alt={writerPhotoAlt(writer.name, writer.photo)}
+            width={128}
+            height={128}
+            sizes="128px"
+            priority
+            class="size-full object-cover"
+          />
+        </div>
+      )
+    }
+    <div class="min-w-0 grow basis-80">
+      <p class="text-kicker font-semibold tracking-kicker text-brand-maroon uppercase">
+        {strings.writer.kicker(writer.classYear)}
+      </p>
+      <h1 class="mt-1.5 font-serif text-title-compact font-semibold tracking-display text-ink sm:text-title">
+        {writer.name}
+      </h1>
+    </div>
+  </header>
+  {writer.bio !== null && <p class="mt-6 font-serif text-lead text-ink-soft">{writer.bio}</p>}
+  {
+    writer.website !== null && website !== null && (
+      <p class="mt-3 text-ui">
+        <a href={writer.website} rel="me">
+          {website}
+        </a>
+      </p>
+    )
+  }
+  <SectionHeading class="mt-12">{strings.writer.essaysBy(writer.name)}</SectionHeading>
+  {
+    cards.length === 0 ? (
+      <p class="pt-6 font-serif text-excerpt text-ink-soft">{strings.writer.noEssays}</p>
+    ) : (
+      <>
+        <PostList cards={cards} timeZone={timeZone} />
+        <Pagination links={links} />
+      </>
+    )
+  }
+</div>
