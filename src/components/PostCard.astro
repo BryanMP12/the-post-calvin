@@ -1,0 +1,44 @@
+---
+/**
+ * An essay in a list: image left (200×134, 88×88 on phones), title, writers and date, excerpt.
+ * The image link is hidden from assistive tech and the tab order: the title link goes to the same place.
+ */
+import type { PostCard } from "../lib/content/posts";
+import BylineMeta from "./BylineMeta.astro";
+import Image from "./Image.astro";
+
+interface Props {
+  readonly card: PostCard;
+  readonly timeZone: string | undefined;
+  /** Heading level for the title (h3 under a section h2, h2 directly under the page h1). */
+  readonly headingLevel?: 2 | 3;
+}
+
+const { card, timeZone, headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 2 ? "h2" : "h3";
+---
+
+<article class="flex items-start gap-4 sm:gap-6">
+  <a
+    href={card.href}
+    tabindex="-1"
+    aria-hidden="true"
+    class="block size-22 shrink-0 overflow-hidden rounded-image bg-placeholder sm:h-33.5 sm:w-50"
+  >
+    <Image
+      image={card.image}
+      alt=""
+      width={200}
+      height={134}
+      sizes="(min-width: 640px) 200px, 88px"
+      class="size-full object-cover"
+    />
+  </a>
+  <div class="min-w-0 flex-1">
+    <Heading class="font-serif text-card-compact font-semibold sm:text-card">
+      <a href={card.href} class="text-ink no-underline hover:text-brand-red">{card.title}</a>
+    </Heading>
+    <BylineMeta bylines={card.bylines} publishedAt={card.publishedAt} timeZone={timeZone} class="mt-1.5 text-small" />
+    {card.excerpt !== null && <p class="mt-2.5 font-serif text-excerpt text-ink-soft">{card.excerpt}</p>}
+  </div>
+</article>

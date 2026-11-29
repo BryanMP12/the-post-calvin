@@ -1,0 +1,39 @@
+---
+/**
+ * The site's image component (AGENTS.md "Styling"): EmDash's responsive <Image> with alt text always
+ * explicit and lazy loading by default. Pass `alt=""` only when the image is decorative, e.g. a card image
+ * whose link repeats the title link. Renders nothing when there is no image.
+ */
+import type { ImageValue } from "emdash";
+import { Image as EmDashImage } from "emdash/ui";
+
+interface Props {
+  readonly image: ImageValue | null | undefined;
+  /** Required: the image's description, or "" when it's decorative. */
+  readonly alt: string;
+  /** Rendered width at the largest size, in CSS pixels (drives srcset). */
+  readonly width: number;
+  readonly height?: number;
+  /** The `sizes` attribute for the layout slot. */
+  readonly sizes: string;
+  /** Eager-load images above the fold (e.g. an essay's featured image). */
+  readonly priority?: boolean;
+  readonly class?: string;
+}
+
+const { image, alt, width, height, sizes, priority = false, class: className } = Astro.props;
+---
+
+{
+  image !== null && image !== undefined && (
+    <EmDashImage
+      image={image}
+      alt={alt}
+      width={width}
+      {...(height === undefined ? {} : { height })}
+      sizes={sizes}
+      priority={priority}
+      {...(className === undefined ? {} : { class: className })}
+    />
+  )
+}

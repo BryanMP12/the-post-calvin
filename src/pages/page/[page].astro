@@ -1,0 +1,28 @@
+---
+// Older home pages: /page/{n}/ (WordPress URLs). /page/1/ redirects to /; pages past the end are 404s.
+import HomeView from "../../components/HomeView.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPostList } from "../../lib/content/posts";
+import { getSiteIdentity } from "../../lib/content/site";
+import { archivePagePath, pageLinks, parsePageParam } from "../../lib/pagination";
+import { strings } from "../../strings";
+
+const param = parsePageParam(Astro.params["page"]);
+if (param.kind === "first") return Astro.redirect(archivePagePath([], 1), 301);
+if (param.kind === "invalid") return new Response(null, { status: 404 });
+
+const { identity } = await getSiteIdentity();
+const list = await getPostList({ page: param.page, perPage: identity.postsPerPage });
+if (list.kind === "error") throw list.error;
+if (list.cards.length === 0) return new Response(null, { status: 404 });
+if (Astro.cache.enabled) Astro.cache.set(list.cacheHint);
+---
+
+<BaseLayout path={archivePagePath([], param.page)} title={strings.pagination.page(param.page)}>
+  <HomeView
+    headline={identity.tagline ?? identity.title}
+    cards={list.cards}
+    links={pageLinks([], param.page, list.hasMore)}
+    timeZone={identity.timeZone}
+  />
+</BaseLayout>

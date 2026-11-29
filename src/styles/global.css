@@ -43,6 +43,8 @@
   --text-excerpt--line-height: 1.55;
   --text-body: 1.3125rem; /* 21: essay body */
   --text-body--line-height: 1.65;
+  --text-card-compact: 1.3125rem; /* 21: card titles on phones */
+  --text-card-compact--line-height: 1.25;
   --text-card: 1.5625rem; /* 25: card titles */
   --text-card--line-height: 1.25;
   --text-wordmark: 1.625rem; /* 26 */

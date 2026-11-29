@@ -1,0 +1,38 @@
+---
+/**
+ * "by Ada and Ben · Nov 28, 2026": the writers (each linked to their page) and the publish date.
+ * Either part is left out when missing.
+ */
+import type { BylineLink } from "../lib/content/posts";
+import { formatDate, isoDateTime, nameSeparator } from "../lib/format";
+import { strings } from "../strings";
+
+interface Props {
+  readonly bylines: readonly BylineLink[];
+  readonly publishedAt: Date | null;
+  readonly timeZone: string | undefined;
+  readonly class?: string;
+}
+
+const { bylines, publishedAt, timeZone, class: className } = Astro.props;
+---
+
+<p class:list={["text-muted", className]}>
+  {
+    bylines.length > 0 && (
+      <>
+        {strings.byline.by}{" "}
+        {bylines.map((link, i) => (
+          <>
+            {nameSeparator(i, bylines.length)}
+            <a href={link.href} class="font-medium no-underline">
+              {link.name}
+            </a>
+          </>
+        ))}
+      </>
+    )
+  }
+  {bylines.length > 0 && publishedAt !== null && " · "}
+  {publishedAt !== null && <time datetime={isoDateTime(publishedAt)}>{formatDate(publishedAt, timeZone)}</time>}
+</p>

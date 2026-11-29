@@ -1,0 +1,31 @@
+---
+/** "Page 2" with newer/older links, for newest-first archives. */
+import type { PageLinks } from "../lib/pagination";
+import { strings } from "../strings";
+
+interface Props {
+  readonly links: PageLinks;
+}
+
+const { links } = Astro.props;
+---
+
+<nav aria-label={strings.pagination.label} class="flex items-center justify-between gap-4 pt-7 text-ui font-medium">
+  <span class="text-muted">{strings.pagination.page(links.page)}</span>
+  <span class="flex gap-6">
+    {
+      links.newer !== null && (
+        <a href={links.newer} rel="prev" class="no-underline">
+          {strings.pagination.newer}
+        </a>
+      )
+    }
+    {
+      links.older !== null && (
+        <a href={links.older} rel="next" class="no-underline">
+          {strings.pagination.older}
+        </a>
+      )
+    }
+  </span>
+</nav>

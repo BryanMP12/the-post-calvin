@@ -1,16 +1,23 @@
 ---
-// Placeholder home page for the M0 scaffold, now in the design's type: proves Astro, EmDash, the design
-// tokens and the Workers runtime work together. The real home page (latest essays, search) comes in M2.
+// Home page: the latest essays. Older pages are /page/{n}/ (src/pages/page/[page].astro).
+import HomeView from "../components/HomeView.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPostList } from "../lib/content/posts";
 import { getSiteIdentity } from "../lib/content/site";
+import { pageLinks } from "../lib/pagination";
 import { sitePath } from "../lib/url";
 
 const { identity } = await getSiteIdentity();
+const list = await getPostList({ page: 1, perPage: identity.postsPerPage });
+if (list.kind === "error") throw list.error;
+if (Astro.cache.enabled) Astro.cache.set(list.cacheHint);
 ---
 
 <BaseLayout path={sitePath()}>
-  <div class="mx-auto max-w-content px-5 pt-16 sm:px-6">
-    <h1 class="font-serif text-home font-normal tracking-display">{identity.title}</h1>
-    {identity.tagline !== null && <p class="mt-4 font-serif text-excerpt text-ink-soft">{identity.tagline}</p>}
-  </div>
+  <HomeView
+    headline={identity.tagline ?? identity.title}
+    cards={list.cards}
+    links={pageLinks([], 1, list.hasMore)}
+    timeZone={identity.timeZone}
+  />
 </BaseLayout>

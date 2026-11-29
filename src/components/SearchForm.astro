@@ -1,0 +1,32 @@
+---
+/**
+ * The essay search form: a plain GET form to /search/?q=, so it works without JavaScript.
+ * `id` keeps label/input pairs unique when a page has more than one form.
+ */
+import { sitePath } from "../lib/url";
+import { strings } from "../strings";
+
+interface Props {
+  readonly id: string;
+  readonly class?: string;
+}
+
+const { id, class: className } = Astro.props;
+---
+
+<form role="search" action={sitePath("search")} method="get" class:list={["flex flex-wrap gap-2", className]}>
+  <label for={id} class="w-full text-small font-semibold text-muted">{strings.search.label}</label>
+  <input
+    id={id}
+    name="q"
+    type="search"
+    placeholder={strings.search.placeholder}
+    class="h-12 min-w-0 grow basis-65 rounded-ui border border-border px-3.5 text-base text-ink"
+  />
+  <button
+    type="submit"
+    class="h-12 cursor-pointer rounded-ui bg-brand-red px-5.5 text-ui font-semibold text-white hover:bg-brand-maroon"
+  >
+    {strings.search.submit}
+  </button>
+</form>

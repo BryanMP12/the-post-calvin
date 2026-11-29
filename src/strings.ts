@@ -13,4 +13,25 @@ export const strings = {
     /** Alt text of the footer logo (it links to calvin.edu). */
     calvinLogoAlt: "Calvin University",
   },
+  byline: {
+    /** "by Ada Vander Berg · Nov 28, 2026" */
+    by: "by",
+    /** "Ada and Ben", "Ada, Ben and Cora" */
+    and: "and",
+  },
+  search: {
+    label: "Search every essay",
+    placeholder: "Title, writer or topic",
+    submit: "Search",
+  },
+  home: {
+    latestEssays: "Latest essays",
+  },
+  pagination: {
+    label: "Pagination",
+    newer: "← Newer essays",
+    older: "Older essays →",
+    /** "Page 2", also used as the page title of /page/2/ */
+    page: (page: number): string => `Page ${String(page)}`,
+  },
 } as const;

@@ -1,0 +1,21 @@
+---
+/** The small uppercase maroon heading with a rule under it ("LATEST ESSAYS", "1 COMMENT"). */
+interface Props {
+  readonly level?: 2 | 3;
+  readonly id?: string;
+  readonly class?: string;
+}
+
+const { level = 2, id, class: className } = Astro.props;
+const Heading = level === 3 ? "h3" : "h2";
+---
+
+<Heading
+  {...(id === undefined ? {} : { id })}
+  class:list={[
+    "border-b border-rule pb-2.5 text-kicker font-semibold tracking-kicker text-brand-maroon uppercase",
+    className,
+  ]}
+>
+  <slot />
+</Heading>

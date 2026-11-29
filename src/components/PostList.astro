@@ -1,0 +1,23 @@
+---
+/** A list of essay cards with rules between them. */
+import type { PostCard as PostCardData } from "../lib/content/posts";
+import PostCard from "./PostCard.astro";
+
+interface Props {
+  readonly cards: readonly PostCardData[];
+  readonly timeZone: string | undefined;
+  readonly headingLevel?: 2 | 3;
+}
+
+const { cards, timeZone, headingLevel = 3 } = Astro.props;
+---
+
+<ol class="m-0 list-none p-0">
+  {
+    cards.map((card) => (
+      <li class="border-b border-rule py-6.5">
+        <PostCard card={card} timeZone={timeZone} headingLevel={headingLevel} />
+      </li>
+    ))
+  }
+</ol>
