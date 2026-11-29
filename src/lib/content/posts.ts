@@ -17,7 +17,7 @@ export interface PostCard {
   readonly bylines: readonly BylineLink[];
   readonly publishedAt: Date | null;
   readonly excerpt: string | null;
-  readonly image: Post["featured_image"] | null;
+  readonly image: NonNullable<Post["featured_image"]> | null;
 }
 
 /** The entry fields a card reads (EmDash's `ContentEntry<Post>` has more). */

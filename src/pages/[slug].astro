@@ -1,0 +1,37 @@
+---
+// /{slug}/: essays (WordPress "post name" permalinks). Pages and journals share this namespace and are
+// resolved here too once they're built (docs/content-model.md, "URL rules").
+import EssayView from "../components/EssayView.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getAdjacentEssays, getEssay } from "../lib/content/essay";
+import { getSiteIdentity } from "../lib/content/site";
+
+const slug = Astro.params["slug"] ?? "";
+const result = await getEssay(slug);
+if (result.kind === "error") throw result.error;
+if (result.kind === "not-found") return new Response(null, { status: 404 });
+
+const { essay } = result;
+const [{ identity }, adjacent] = await Promise.all([getSiteIdentity(), getAdjacentEssays(essay.publishedAt)]);
+if (Astro.cache.enabled) {
+  Astro.cache.set(result.cacheHint);
+  for (const hint of adjacent.cacheHints) Astro.cache.set(hint);
+}
+---
+
+<BaseLayout
+  path={essay.path}
+  title={essay.title}
+  description={essay.description}
+  article={{
+    collection: "posts",
+    id: essay.id,
+    slug: essay.slug,
+    image: essay.image?.src ?? null,
+    publishedAt: essay.publishedAt,
+    updatedAt: essay.updatedAt,
+    authors: essay.writers.map((writer) => writer.name),
+  }}
+>
+  <EssayView essay={essay} adjacent={adjacent} timeZone={identity.timeZone} />
+</BaseLayout>

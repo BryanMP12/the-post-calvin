@@ -1,0 +1,35 @@
+---
+/** Links to the essays published just after ("Newer") and just before ("Older") this one. */
+import type { EssayLink } from "../lib/content/essay";
+import { strings } from "../strings";
+
+interface Props {
+  readonly newer: EssayLink | null;
+  readonly older: EssayLink | null;
+}
+
+const { newer, older } = Astro.props;
+---
+
+{
+  (newer !== null || older !== null) && (
+    <nav aria-label={strings.essay.moreEssays} class="mt-8 grid grid-cols-2 gap-6">
+      <div>
+        {newer !== null && (
+          <a href={newer.href} rel="prev" class="text-ink no-underline hover:text-brand-red">
+            <span class="block text-kicker text-muted">{strings.essay.newer}</span>
+            <span class="font-serif text-teaser">{newer.title}</span>
+          </a>
+        )}
+      </div>
+      <div class="text-right">
+        {older !== null && (
+          <a href={older.href} rel="next" class="text-ink no-underline hover:text-brand-red">
+            <span class="block text-kicker text-muted">{strings.essay.older}</span>
+            <span class="font-serif text-teaser">{older.title}</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  )
+}

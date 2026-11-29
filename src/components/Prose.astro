@@ -1,0 +1,23 @@
+---
+/**
+ * The only way rich text (Portable Text) is rendered (AGENTS.md "Content & CMS rules"): EmDash's
+ * <PortableText> with the reading styles (`prose-essay` in global.css) and our versions of the custom blocks
+ * the design styles. Blocks not overridden here use EmDash's components.
+ */
+import type { PortableTextBlock } from "emdash";
+import { PortableText } from "emdash/ui";
+import Pullquote from "./prose/Pullquote.astro";
+import SectionBreak from "./prose/SectionBreak.astro";
+
+interface Props {
+  readonly value: readonly PortableTextBlock[] | null | undefined;
+  readonly class?: string;
+}
+
+const { value, class: className } = Astro.props;
+const components = { type: { pullquote: Pullquote, break: SectionBreak } };
+---
+
+<div class:list={["prose prose-essay max-w-none", className]}>
+  <PortableText value={value === null || value === undefined ? [] : [...value]} components={components} />
+</div>

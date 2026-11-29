@@ -88,6 +88,8 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
 - Pages: home (latest + featured), post, author, category, tag, archives index (by year), pages, books,
   404 — with pagination at the WordPress URL shapes (see AGENTS.md "URLs").
   ✅ Home + `/page/{n}/` (essay cards, byline line, pagination, search form, image wrapper).
+  ✅ Essay `/{slug}/` (`<Prose>` with pull quote and section break blocks, writer box, newer/older links,
+  BlogPosting JSON-LD). Comments on the essay page come with M4.
 - `<Prose>` + custom blocks needed by migrated content (image with caption, pull quote, embed, divider).
 - SEO: meta, canonical, OG, Article JSON-LD, sitemap, robots, `/feed/` RSS.
 - Images: cap the widths per layout slot with Astro's `image.breakpoints` (each unique image + width is

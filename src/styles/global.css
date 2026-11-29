@@ -39,7 +39,10 @@
   --text-small: 0.875rem; /* 14: captions, labels */
   --text-ui: 0.9375rem; /* 15: nav, meta, buttons */
   --text-base: 1rem; /* 16: inputs */
+  --text-bio: 1.0625rem; /* 17: writer bios */
+  --text-bio--line-height: 1.5;
   --text-excerpt: 1.125rem; /* 18 */
+  --text-teaser: 1.1875rem; /* 19: newer/older essay titles */
   --text-excerpt--line-height: 1.55;
   --text-body: 1.3125rem; /* 21: essay body */
   --text-body--line-height: 1.65;
@@ -52,6 +55,8 @@
   --text-section--line-height: 1.25;
   --text-home: 2.125rem; /* 34: home h1 */
   --text-home--line-height: 1.25;
+  --text-title-compact: 2.25rem; /* 36: essay and page titles on phones (the mockups only show 46 on desktop) */
+  --text-title-compact--line-height: 1.15;
   --text-title: 2.875rem; /* 46: essay and page titles */
   --text-title--line-height: 1.12;
 
@@ -120,4 +125,109 @@
   background-image: url("../assets/grain.svg");
   background-size: 240px 240px;
   background-repeat: repeat;
+}
+
+/*
+ * Essay and page bodies (<Prose>, `prose prose-essay`): the typography plugin's `prose` tuned to the design.
+ * These rules are unlayered, so they win over the plugin's defaults; the plugin still styles what the
+ * design doesn't specify (tables, code, nested lists). Body 21px/1.65
+ * Newsreader; paragraphs spaced, not indented; links underlined; spacing in em so it scales with the text.
+ */
+.prose-essay {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-links: var(--color-brand-red);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-quotes: var(--color-ink-soft);
+  --tw-prose-quote-borders: var(--color-rule);
+  --tw-prose-captions: var(--color-muted);
+  --tw-prose-hr: var(--color-rule);
+  --tw-prose-bullets: var(--color-muted);
+  --tw-prose-counters: var(--color-muted);
+
+  color: var(--tw-prose-body);
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+
+  & :where(p, ul, ol) {
+    margin: 0 0 1.1em;
+  }
+
+  & :where(ul, ol) {
+    padding-left: 1.4em;
+  }
+
+  & :where(ul) {
+    list-style: disc;
+  }
+
+  & :where(ol) {
+    list-style: decimal;
+  }
+
+  & :where(h2, h3) {
+    color: var(--tw-prose-headings);
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 1.6em 0 0.5em;
+  }
+
+  & :where(h2) {
+    font-size: var(--text-section);
+  }
+
+  & :where(h3) {
+    font-size: 1.1em;
+  }
+
+  & :where(a) {
+    color: var(--tw-prose-links);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  & :where(a:hover) {
+    color: var(--color-brand-maroon);
+  }
+
+  & :where(strong) {
+    font-weight: 600;
+  }
+
+  /* A quotation (not a pull quote): indented, with a quiet rule. */
+  & :where(blockquote:not(.pullquote blockquote)) {
+    margin: 1.6em 0;
+    padding-left: 1em;
+    border-left: 3px solid var(--tw-prose-quote-borders);
+    color: var(--tw-prose-quotes);
+  }
+
+  & :where(figure) {
+    margin: 1.6em 0;
+  }
+
+  & :where(figcaption) {
+    margin-top: 10px;
+    color: var(--tw-prose-captions);
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+
+  & :where(img) {
+    border-radius: var(--radius-image);
+  }
+
+  & :where(.pullquote, .section-break) {
+    margin-block: 1.6em;
+  }
+
+  & :where(.section-space) {
+    height: 1.6em;
+  }
+
+  & > :last-child {
+    margin-bottom: 0;
+  }
 }
