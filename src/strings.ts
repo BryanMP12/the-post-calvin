@@ -88,6 +88,21 @@ export const strings = {
     previous: (count: number): string => `← Previous ${String(count)}`,
     next: (count: number): string => `Next ${String(count)} →`,
   },
+  journal: {
+    kicker: "Journal",
+    backToList: "← All recommended journals",
+    /** Accessible name of the facts list */
+    factsLabel: "At a glance",
+    facts: {
+      genres: "Genres",
+      medium: "Medium",
+      frequency: "How often",
+      length: "Length",
+      established: "Established",
+      circulation: "Circulation",
+      payment: "Payment",
+    },
+  },
   pagination: {
     label: "Pagination",
     newer: "← Newer essays",

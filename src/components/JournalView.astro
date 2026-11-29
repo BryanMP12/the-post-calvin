@@ -1,0 +1,58 @@
+---
+/**
+ * A journal's notes page (its old WordPress URL): kicker, name, tagline, facts, website, the Calvin notes,
+ * and a link back to the Calvin Writers Recommend table.
+ */
+import { journalFacts, type Journal } from "../lib/content/journals";
+import { displayWebsite } from "../lib/content/writers";
+import { sitePath } from "../lib/url";
+import { strings } from "../strings";
+import Prose from "./Prose.astro";
+
+interface Props {
+  readonly journal: Journal;
+}
+
+const { journal } = Astro.props;
+const facts = journalFacts(journal);
+const website = displayWebsite(journal.website);
+---
+
+<div class="mx-auto max-w-content px-5 pt-14 sm:px-6">
+  <article>
+    <header>
+      <p class="text-kicker font-semibold tracking-kicker text-brand-maroon uppercase">{strings.journal.kicker}</p>
+      <h1 class="mt-1.5 font-serif text-title-compact font-semibold tracking-display text-ink sm:text-title">
+        {journal.title}
+      </h1>
+      {journal.tagline !== null && <p class="mt-3.5 font-serif text-lead text-ink-soft">{journal.tagline}</p>}
+    </header>
+    {
+      facts.length > 0 && (
+        // Arbitrary value: labels sized to their content, values taking the rest (no utility for "auto 1fr").
+        <dl
+          aria-label={strings.journal.factsLabel}
+          class="mt-7 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 rounded-ui bg-tint px-6 py-5 text-ui"
+        >
+          {facts.map((fact) => (
+            <>
+              <dt class="font-semibold text-muted">{fact.label}</dt>
+              <dd class="text-ink">{fact.value}</dd>
+            </>
+          ))}
+        </dl>
+      )
+    }
+    {
+      journal.website !== null && website !== null && (
+        <p class="mt-4 text-ui">
+          <a href={journal.website}>{website}</a>
+        </p>
+      )
+    }
+    {journal.notes.length > 0 && <Prose value={journal.notes} class="mt-10" />}
+  </article>
+  <p class="mt-12 text-ui font-semibold">
+    <a href={`${sitePath("resources")}#recommend`} class="no-underline">{strings.journal.backToList}</a>
+  </p>
+</div>
