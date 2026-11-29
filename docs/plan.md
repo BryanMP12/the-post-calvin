@@ -78,14 +78,13 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
   and the page shell (header with the editors' "primary" menu, maroon footer with the Calvin logo).
   The footer's subscribe form, book list and links come with the M2 content model (they're CMS content).
 
-### M2 — Content model + core pages ⬜
+### M2 — Content model + core pages 🟡
 
-- Schema in `seed/seed.json`: `posts` (title, slug, excerpt, featured image + alt, body, bylines,
-  category, tags, published date, SEO; supports drafts, revisions, preview, scheduling, search, comments),
-  `pages`, `books` (cover, description, retailer links — or pages with a custom block; decide in M2),
-  taxonomies `category` and `tag`, byline schema (name, slug, bio, photo, class year?, website), menus.
-  Recorded in `docs/content-model.md` with field help text.
-- Fixture content in the seed: posts with 1 and 2+ bylines, long essays, images, comments.
+- ✅ Content model (approved 2026-11-28): `seed/seed.json` + `docs/content-model.md`. Collections Essays (`posts`),
+  Pages, Books, Journals; taxonomies `category` (every WordPress category is a place) and `tag`; byline field
+  `class_year` (created in the admin; the seed can't declare byline fields); menus `primary` and `footer`;
+  widget area `footer`. Fixture content without images or comments (seed media downloads during setup;
+  comments can't be seeded), so image and comment fixtures come from e2e setup when those pages are built.
 - Pages: home (latest + featured), post, author, category, tag, archives index (by year), pages, books,
   404 — with pagination at the WordPress URL shapes (see AGENTS.md "URLs").
 - `<Prose>` + custom blocks needed by migrated content (image with caption, pull quote, embed, divider).

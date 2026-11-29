@@ -5,11 +5,92 @@
 
 import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
 
+export interface Book {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  short_title?: string;
+  cover?: {
+    id: string;
+    src?: string;
+    alt?: string;
+    caption?: string;
+    width?: number;
+    height?: number;
+    filename?: string;
+    mimeType?: string;
+    blurhash?: string;
+    dominantColor?: string;
+    focalX?: number;
+    focalY?: number;
+    provider?: string;
+    previewUrl?: string;
+    meta?: Record<string, unknown>;
+    darkVariant?: {
+      id: string;
+      src?: string;
+      alt?: string;
+      caption?: string;
+      width?: number;
+      height?: number;
+      filename?: string;
+      mimeType?: string;
+      blurhash?: string;
+      dominantColor?: string;
+      focalX?: number;
+      focalY?: number;
+      provider?: string;
+      previewUrl?: string;
+      meta?: Record<string, unknown>;
+    };
+  };
+  years?: string;
+  description?: string;
+  credits?: string;
+  size_note?: string;
+  editions?: { format: string; price?: string | null }[];
+  retailers?: { name: string; url: string }[];
+  contributors?: string;
+  sort_order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Journal {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  genres?: ("Fiction" | "Nonfiction" | "Poetry" | "Review")[];
+  medium?: "Print" | "Online" | "Print and online";
+  frequency?: string;
+  length?: string;
+  tagline?: string;
+  established?: string;
+  circulation?: string;
+  payment?: string;
+  website?: string;
+  about?: string;
+  notes?: PortableTextBlock[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface Page {
   id: string;
   slug: string | null;
   status: string;
   title: string;
+  intro?: string;
   content?: PortableTextBlock[];
   createdAt: Date;
   updatedAt: Date;
@@ -24,6 +105,7 @@ export interface Post {
   slug: string | null;
   status: string;
   title: string;
+  excerpt?: string;
   featured_image?: {
     id: string;
     src?: string;
@@ -58,8 +140,7 @@ export interface Post {
       meta?: Record<string, unknown>;
     };
   };
-  content?: PortableTextBlock[];
-  excerpt?: string;
+  content: PortableTextBlock[];
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -70,6 +151,8 @@ export interface Post {
 
 declare module "emdash" {
   interface EmDashCollections {
+    books: Book;
+    journals: Journal;
     pages: Page;
     posts: Post;
   }
