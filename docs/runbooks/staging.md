@@ -63,6 +63,20 @@ pnpm deploy:staging
 This builds with `CLOUDFLARE_ENV=staging` (so the build uses `env.staging`) and deploys. Content, media and
 accounts live in the staging database and bucket, so a redeploy never resets them.
 
+## Resetting the database (schema changes before launch)
+
+EmDash applies `seed/seed.json` only to an empty database, so a redeploy never brings in a new seed's schema,
+menus or settings. While staging holds nothing worth keeping, reset it instead of editing the schema by hand.
+This deletes everything in the staging database, including accounts and invites:
+
+```sh
+pnpm exec wrangler d1 delete the-post-calvin-staging
+pnpm exec wrangler d1 create the-post-calvin-staging   # answer "no" to adding the binding
+```
+
+Put the new `database_id` in `env.staging` in `wrangler.jsonc` (on a branch), run `pnpm deploy:staging`, then
+repeat setup steps 4–6. Once staging has real content (the M6 rehearsal), change its schema in the admin instead.
+
 ## Checks
 
 - https://thepostcalvin.bryanmp.dev/ loads and its HTML has `<meta name="robots" content="noindex, nofollow">`.
@@ -79,5 +93,5 @@ accounts live in the staging database and bucket, so a redeploy never resets the
   free plan). Measured before launch (docs/plan.md, M6).
 - Secrets (none yet; Turnstile comes in M4) are set with `pnpm exec wrangler secret put <NAME> --env staging`.
 
-First deployed and set up 2026-11-28. The first deploy also created the R2 bucket (Wrangler provisions a bucket
+First deployed and set up 2026-11-28; database reset the same day to apply the M2 seed. The first deploy also created the R2 bucket (Wrangler provisions a bucket
 named in the config if it doesn't exist).
