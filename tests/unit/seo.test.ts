@@ -43,4 +43,13 @@ describe("pageContextInput", () => {
       },
     });
   });
+
+  it("marks a page noindex when asked", () => {
+    expect(pageContextInput({ ...base, title: "Not found", description: null, noindex: true })).toMatchObject(
+      {
+        seo: { robots: "noindex" },
+      },
+    );
+    expect(pageContextInput({ ...base, title: "About", description: null })).not.toHaveProperty("seo");
+  });
 });

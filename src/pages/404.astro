@@ -1,0 +1,37 @@
+---
+// The 404 page. Astro renders it for unknown URLs and whenever a route returns a 404 with no body (every
+// route here does, e.g. an unknown essay slug), keeping the 404 status. noindex.
+import PostList from "../components/PostList.astro";
+import SearchForm from "../components/SearchForm.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPostList } from "../lib/content/posts";
+import { getSiteIdentity } from "../lib/content/site";
+import { sitePath } from "../lib/url";
+import { strings } from "../strings";
+
+const LATEST_COUNT = 3;
+const [{ identity }, latest] = await Promise.all([getSiteIdentity(), getPostList({ page: 1, perPage: LATEST_COUNT })]);
+// A failed lookup only hides the list: the 404 page itself must always render.
+const cards = latest.kind === "ok" ? latest.cards : [];
+---
+
+<BaseLayout path={Astro.url.pathname} title={strings.notFound.title} description={strings.notFound.body} noindex>
+  <div class="mx-auto max-w-content px-5 pt-14 sm:px-6">
+    <p class="text-kicker font-semibold tracking-kicker text-brand-maroon uppercase">{strings.notFound.kicker}</p>
+    <h1 class="mt-1.5 font-serif text-title-compact font-semibold tracking-display text-ink sm:text-title">
+      {strings.notFound.title}
+    </h1>
+    <p class="mt-3.5 font-serif text-lead text-ink-soft">{strings.notFound.body}</p>
+    <SearchForm id="not-found-search" class="mt-7" />
+    <p class="mt-6 text-ui font-medium"><a href={sitePath()} class="no-underline">{strings.notFound.home}</a></p>
+    {
+      cards.length > 0 && (
+        <>
+          <SectionHeading class="mt-12">{strings.notFound.latestEssays}</SectionHeading>
+          <PostList cards={cards} timeZone={identity.timeZone} />
+        </>
+      )
+    }
+  </div>
+</BaseLayout>

@@ -103,6 +103,13 @@ export const strings = {
       payment: "Payment",
     },
   },
+  notFound: {
+    kicker: "Error 404",
+    title: "We can’t find that page",
+    body: "The link may be old or mistyped. Try searching for the essay or writer you were looking for.",
+    home: "Go to the home page →",
+    latestEssays: "Latest essays",
+  },
   pagination: {
     label: "Pagination",
     newer: "← Newer essays",
