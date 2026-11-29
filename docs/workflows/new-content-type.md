@@ -22,7 +22,7 @@ conversation (or a PR description) with:
 
 1. Make the change on the **dev** instance (admin or `emdash-dev` MCP), never production.
 2. Update `seed/seed.json` so an empty database gets the same schema (asks for permission: expected).
-3. Restart `pnpm dev` so `emdash-env.d.ts` regenerates (or `pnpm exec emdash types`); commit it.
+3. Restart `pnpm dev` so `emdash-env.d.ts` regenerates (`pnpm exec emdash types` writes a different file), and commit it unformatted.
    Run `pnpm typegen` if bindings changed.
 4. Record the change, with field help text, in docs/content-model.md, and update
    `docs/runbooks/editor-guide.md` if editors will use it.
