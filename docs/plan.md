@@ -94,6 +94,8 @@ Each task is a small PR. ✅ done · 🟡 in progress · ⬜ not started.
   ✅ Category `/category/{slug}/` + `/page/{n}/` (description, essay count, "Page 1 of N").
   ✅ Pages at `/{slug}/` (title, intro, body), sharing the namespace with essays (`src/lib/content/routing.ts`).
   ✅ Books `/books/` (the "books" page's header and body around every book: cover, prices, stores, writers).
+  ✅ Resources `/resources/` ("On this page" from the body's h2s, the journals table with search, Genre and
+  Media filters and 12-row pages, all as a plain GET form; body sections with the red rules).
 - `<Prose>` + custom blocks needed by migrated content (image with caption, pull quote, embed, divider).
 - SEO: meta, canonical, OG, Article JSON-LD, sitemap, robots, `/feed/` RSS.
 - Images: cap the widths per layout slot with Astro's `image.breakpoints` (each unique image + width is

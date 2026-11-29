@@ -1,12 +1,12 @@
 /** Longest fallback excerpt, in characters, before it's cut at a word boundary. */
 export const EXCERPT_MAX_LENGTH = 200;
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
 /** The plain text of a Portable Text block's spans; non-text children are skipped. */
-function blockText(block: Record<string, unknown>): string {
+export function blockText(block: Record<string, unknown>): string {
   const children = block["children"];
   if (!Array.isArray(children)) return "";
   return children

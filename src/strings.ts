@@ -58,6 +58,36 @@ export const strings = {
     /** Accessible name of a book's store links */
     whereToBuy: (title: string): string => `Where to buy ${title}`,
   },
+  resources: {
+    /** The Resources page title if the "resources" page is missing in the admin */
+    titleFallback: "Resources",
+    onThisPage: "On this page",
+    /** The journals table's section heading (and its "On this page" entry) */
+    recommendHeading: "Calvin Writers Recommend",
+    findJournal: "Find a journal",
+    genre: "Genre",
+    media: "Media",
+    all: "All",
+    applyFilters: "Show journals",
+    clearFilters: "Clear filters",
+    columns: {
+      journal: "Journal",
+      genre: "Genre",
+      media: "Media",
+      length: "Length",
+      about: "About",
+      links: "Links",
+    },
+    calvinNotes: "Calvin notes",
+    website: "Website",
+    /** Website link name for screen readers: "The Iowa Review website" */
+    websiteOf: (journal: string): string => `${journal} website`,
+    showing: (from: number, to: number, total: number): string =>
+      `Showing ${String(from)}–${String(to)} of ${String(total)}`,
+    noMatches: "No journals match these filters.",
+    previous: (count: number): string => `← Previous ${String(count)}`,
+    next: (count: number): string => `Next ${String(count)} →`,
+  },
   pagination: {
     label: "Pagination",
     newer: "← Newer essays",

@@ -1,0 +1,42 @@
+---
+// Resources for writers: the "resources" page's header, an "On this page" box, the Calvin Writers Recommend
+// journals table (filters in the query string), then the page's own sections (each h2 in its body).
+import JournalTable from "../components/JournalTable.astro";
+import OnThisPage from "../components/OnThisPage.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Prose from "../components/Prose.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { contentHeadings } from "../lib/content/headings";
+import { getJournals, journalTablePage, parseJournalFilters } from "../lib/content/journals";
+import { getSitePage } from "../lib/content/pages";
+import { sitePath } from "../lib/url";
+import { strings } from "../strings";
+
+const TABLE_ID = "recommend";
+const [pageResult, journalsResult] = await Promise.all([getSitePage("resources"), getJournals()]);
+if (pageResult.kind === "error") throw pageResult.error;
+if (journalsResult.kind === "error") throw journalsResult.error;
+const page = pageResult.kind === "ok" ? pageResult.page : null;
+if (Astro.cache.enabled) {
+  if (pageResult.kind === "ok") Astro.cache.set(pageResult.cacheHint);
+  Astro.cache.set(journalsResult.cacheHint);
+}
+
+const filters = parseJournalFilters(Astro.url.searchParams);
+const table = journalTablePage(journalsResult.journals, filters);
+const headings = [
+  { id: TABLE_ID, text: strings.resources.recommendHeading },
+  ...contentHeadings(page?.content ?? []),
+];
+const title = page?.title ?? strings.resources.titleFallback;
+const path = sitePath("resources");
+---
+
+<BaseLayout path={path} title={title} description={page?.intro ?? null}>
+  <div class="mx-auto max-w-wide px-5 pt-14 sm:px-6">
+    <PageHeader title={title} intro={page?.intro ?? null} />
+    <OnThisPage headings={headings} />
+    <JournalTable id={TABLE_ID} basePath={path} filters={filters} table={table} />
+    {page !== null && page.content.length > 0 && <Prose value={page.content} class="prose-sections" />}
+  </div>
+</BaseLayout>

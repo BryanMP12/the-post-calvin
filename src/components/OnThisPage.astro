@@ -1,0 +1,26 @@
+---
+/** The "On this page" box: links to a page's sections. Hidden when there are fewer than two. */
+import type { ContentHeading } from "../lib/content/headings";
+import { strings } from "../strings";
+
+interface Props {
+  readonly headings: readonly ContentHeading[];
+}
+
+const { headings } = Astro.props;
+---
+
+{
+  headings.length > 1 && (
+    <nav aria-label={strings.resources.onThisPage} class="mt-7 rounded-ui bg-tint px-6 py-5">
+      {/* Arbitrary value: "as many 220px-minimum columns as fit" (the design's layout) has no utility. */}
+      <ol class="grid list-decimal grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-8 gap-y-2 pl-5 text-ui font-medium">
+        {headings.map((heading) => (
+          <li>
+            <a href={`#${heading.id}`}>{heading.text}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
