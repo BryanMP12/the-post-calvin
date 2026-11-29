@@ -8,6 +8,7 @@ import {
   type PortableTextBlock,
 } from "emdash";
 import type { Post } from "../../../emdash-env";
+import type { ArticleSeo } from "../seo";
 import { sitePath } from "../url";
 import { resolveExcerpt } from "./excerpt";
 
@@ -138,4 +139,17 @@ export async function getAdjacentEssays(publishedAt: Date | null): Promise<Adjac
     neighbour(publishedAt, "older"),
   ]);
   return { newer: newer.link, older: older.link, cacheHints: [newer.cacheHint, older.cacheHint] };
+}
+
+/** The essay's article details for SEO (Open Graph article tags, BlogPosting JSON-LD). */
+export function essayArticleSeo(essay: Essay): ArticleSeo {
+  return {
+    collection: "posts",
+    id: essay.id,
+    slug: essay.slug,
+    image: essay.image?.src ?? null,
+    publishedAt: essay.publishedAt,
+    updatedAt: essay.updatedAt,
+    authors: essay.writers.map((writer) => writer.name),
+  };
 }
