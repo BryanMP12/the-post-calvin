@@ -66,7 +66,7 @@
           "binding": "DB",
           "database_name": "the-post-calvin-staging",
           // Printed by `wrangler d1 create the-post-calvin-staging` (runbook step 2). Not a secret.
-          "database_id": "31291b5e-7692-49d9-81e1-ead5f0042a94",
+          "database_id": "bbbb40fa-c1aa-40c7-bfab-b272cc5187d3",
         },
       ],
       "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "the-post-calvin-staging-media" }],
